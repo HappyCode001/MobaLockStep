@@ -5,3 +5,14 @@ Logs/
 UserSettings/
 MemoryMappedFiles/
 *.tmp
+.vs/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.suo
+*.userprefs
+Assembly-CSharp*.csproj
+ParrelSync.csproj
+NuGetForUnity*.csproj
