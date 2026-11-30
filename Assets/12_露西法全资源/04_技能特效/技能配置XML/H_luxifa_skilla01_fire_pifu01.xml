@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root type="template">
+  <RefPath path="SkillFlow\SkillA\H_luxifa_skilla01_fire.xml" />
+  <Modify>
+    <value export_name="effect01" type="System.String" val="prefab/DLDeffect/LuXiFa_skilla01_fire_pifu01" />
+  </Modify>
+</Root>

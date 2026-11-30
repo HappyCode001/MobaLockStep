@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root type="template">
+  <RefPath path="SkillFlow\Buff\H_luxifa_skilla03_buff.xml" />
+  <Modify>
+    <value export_name="effect01" type="System.String" val="prefab/DLDeffect/LuXiFa_skilla03_state_pifu02" />
+    <value export_name="effect02" type="System.String" val="prefab/DLDeffect/LuXiFa_skilla03_chibang_pifu02" />
+    <value export_name="effect03" type="System.String" val="prefab/DLDeffect/LuXiFa_skilla03_jianguang_pifu02" />
+  </Modify>
+</Root>

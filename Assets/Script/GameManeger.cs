@@ -42,6 +42,22 @@ public class GameManeger : MonoBehaviour
 
 	public KcpClient KcpClient;
 
+	// ★ [修复] KcpClient 可能挂在 NetObeject 上而比本脚本晚 Awake（或者 NetObeject 未激活/未配置）：
+	// Awake 里 `KcpClient = KcpClient.Instance` 取到的可能就是 null（2026-11-30 场景重建后实测：
+	// InitHero 第 338 行 `KcpClient.conv`、InputCollection 上行 `GameManeger.Instance.KcpClient` 双 NRE）。
+	// 统一走这里，用时兜底取一次静态单例。
+	private KcpClient Net
+	{
+		get
+		{
+			if (KcpClient == null)
+			{
+				KcpClient = KcpClient.Instance;
+			}
+			return KcpClient;
+		}
+	}
+
 	public Dictionary<string, Hero> HeroTb = new Dictionary<string, Hero>();
 
 	private GUIStyle hudStyle;
@@ -53,7 +69,10 @@ public class GameManeger : MonoBehaviour
 		PhysicsWorld = new PhysicsWorld();
 		if (isLocalTest)
 		{
-			NetObeject.SetActive(false);
+			if (NetObeject != null)
+			{
+				NetObeject.SetActive(false);
+			}
 			InitHero_Local();
 			GameObject val = new GameObject("InputManager");
 			val.AddComponent<InputCollection>();
@@ -61,13 +80,31 @@ public class GameManeger : MonoBehaviour
 		}
 		else
 		{
-			NetObeject.SetActive(true);
+			// ★ [修复] NetObeject 未赋值时原来的 SetActive 会抛 NRE，把整个 Awake 打断
+			if (NetObeject != null)
+			{
+				NetObeject.SetActive(true);
+			}
+			else
+			{
+				Debug.LogWarning((object)"[配置] GameManeger.NetObeject 未赋值，KcpClient 可能没被激活");
+			}
 			KcpClient = KcpClient.Instance;
 		}
 	}
 
 	private void Start()
 	{
+		// ★ [修复] Unity 保证所有 Awake 跑完才进 Start，此时 KcpClient.Instance 一定已赋值
+		//（包括 NetObeject.SetActive 触发的那次 Awake）。这里补一次，避免字段一直是 null。
+		if (KcpClient == null)
+		{
+			KcpClient = KcpClient.Instance;
+		}
+		if (KcpClient == null)
+		{
+			Debug.LogError((object)"[配置] 场景里找不到 KcpClient（KcpClient.Instance 为空），联机模式无法收发报文");
+		}
 	}
 
 	private void Update()
@@ -279,11 +316,29 @@ public class GameManeger : MonoBehaviour
 
 	public void InitHero_Local()
 	{
+		// ★ [修复] 离线单机路径同样要防 prefab/相机缺失，否则 Awake 直接中断
+		if (HostHeroPF == null || RemoteHeroPF == null)
+		{
+			Debug.LogError((object)"[配置] GameManeger.HostHeroPF / RemoteHeroPF 未赋值，无法生成英雄");
+			return;
+		}
 		HostHero = Object.Instantiate<GameObject>(HostHeroPF);
 		RemoteHero = Object.Instantiate<GameObject>(RemoteHeroPF);
-		Master = Object.Instantiate<GameObject>(MasterFp);
-		Master.transform.position = new Vector3(-6f, 0f, 6f);
-		((Component)Camera.main).GetComponent<MOBACameraFollow>().SetTarget(HostHero.transform);
+		if (MasterFp != null)
+		{
+			Master = Object.Instantiate<GameObject>(MasterFp);
+			Master.transform.position = new Vector3(-6f, 0f, 6f);
+		}
+		Camera mainCam = Camera.main;
+		MOBACameraFollow follow = ((mainCam != null) ? ((Component)mainCam).GetComponent<MOBACameraFollow>() : null);
+		if (follow != null)
+		{
+			follow.SetTarget(HostHero.transform);
+		}
+		else
+		{
+			Debug.LogWarning((object)"[配置] 主相机没有 MOBACameraFollow，不跟随本地英雄");
+		}
 	}
 
 	public void InitHero(PlayerList list)
@@ -296,6 +351,12 @@ public class GameManeger : MonoBehaviour
 			}
 		}
 		HeroTb.Clear();
+		// ★ [修复] prefab 引用没挂上时，原来的 Instantiate(null) 会抛异常并中断整批报文处理
+		if (HostHeroPF == null || RemoteHeroPF == null)
+		{
+			Debug.LogError((object)"[配置] GameManeger.HostHeroPF / RemoteHeroPF 未赋值，无法生成英雄");
+			return;
+		}
 		if (PhysicsWorld != null)
 		{
 			PhysicsWorld.bodies.Clear();
@@ -335,13 +396,39 @@ public class GameManeger : MonoBehaviour
 			}
 		}
 		Hero value = null;
-		HeroTb.TryGetValue(KcpClient.conv.ToString(), out value);
+		// ★ [修复] 原来直接读序列化字段 KcpClient，Awake 顺序不对时为 null → 这里 NRE
+		//（2026-11-30 场景重建后实测：ResolvingPakege.Resolve → InitHero 第 338 行）
+		KcpClient net = Net;
+		string selfId;
+		if (net != null)
+		{
+			selfId = net.conv.ToString();
+		}
+		else
+		{
+			selfId = ((HeroTb.Count > 0) ? new List<string>(HeroTb.Keys)[0] : "55");
+			Debug.LogWarning((object)("[配置] 取不到 KcpClient.conv，临时用 " + selfId + " 认定本地英雄"));
+		}
+		HeroTb.TryGetValue(selfId, out value);
 		if (!((Object)(object)value == (Object)null))
 		{
-			((Component)Camera.main).GetComponent<MOBACameraFollow>().SetTarget(((Component)value).transform);
+			// ★ [修复] 场景重建后 Camera.main / MOBACameraFollow 可能缺失，表现层不能让逻辑入口抛异常
+			Camera mainCam = Camera.main;
+			MOBACameraFollow follow = ((mainCam != null) ? ((Component)mainCam).GetComponent<MOBACameraFollow>() : null);
+			if (follow != null)
+			{
+				follow.SetTarget(((Component)value).transform);
+			}
+			else
+			{
+				Debug.LogWarning((object)"[配置] 主相机没有 MOBACameraFollow，不跟随本地英雄");
+			}
 			if ((int)Application.platform == 11)
 			{
-				Object.Instantiate<GameObject>(AndroidInput);
+				if (AndroidInput != null)
+				{
+					Object.Instantiate<GameObject>(AndroidInput);
+				}
 			}
 			else if ((Object)(object)((Component)value).GetComponent<InputCollection>() == (Object)null)
 			{
@@ -375,11 +462,13 @@ public class GameManeger : MonoBehaviour
 
 	private void OnDestroy()
 	{
-		if ((Object)(object)KcpClient != (Object)null)
+		// ★ [修复] 原来读序列化字段，字段为 null 时 DIspose 不会执行 → socket / 线程泄漏
+		KcpClient net = Net;
+		if (net != null)
 		{
-			KcpClient.DIspose();
+			net.DIspose();
 		}
 	}
 }
 
-// [�ָ�] �����ʲ�ˢ��
+

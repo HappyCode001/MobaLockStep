@@ -111,7 +111,13 @@ public class InputCollection : MonoBehaviour
 			Buffer.BlockCopy(MessageExtensions.ToByteArray((IMessage)(object)heroPosition), 0, array, bytes.Length, MessageExtensions.ToByteArray((IMessage)(object)heroPosition).Length);
 			if (!isTest)
 			{
-				GameManeger.Instance.KcpClient.SendAsync(array, array.Length);
+				// ★ [修复] 原来 `GameManeger.Instance.KcpClient` 在 Awake 顺序不当时为 null → 每帧 NRE，
+				// 采样被打断（表现为按键完全没反应）。未联网时直接跳过上行。
+				KcpClient net = KcpClient.Instance;
+				if (net != null)
+				{
+					net.SendAsync(array, array.Length);
+				}
 			}
 			FrameId++;
 		}

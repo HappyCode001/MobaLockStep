@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 302aebc69d3543a4a8f677148d3cf2ff
+guid: f75fbb8e1cbe6704bb1c585450a505ce
 labels:
 - NuGetForUnity
 PluginImporter:
@@ -16,18 +16,7 @@ PluginImporter:
   - first:
       Any: 
     second:
-      enabled: 0
-      settings: {}
-  - first:
-      Editor: Editor
-    second:
-      enabled: 0
-      settings:
-        DefaultValueInitialized: true
-  - first:
-      Windows Store Apps: WindowsStoreApps
-    second:
-      enabled: 0
+      enabled: 1
       settings: {}
   userData: 
   assetBundleName: 

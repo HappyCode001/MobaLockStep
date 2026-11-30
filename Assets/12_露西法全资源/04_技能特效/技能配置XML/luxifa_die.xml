@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root>
+  <FlowInfo>
+    <CurrentFreeID val="7" />
+  </FlowInfo>
+  <Nodes>
+    <StartNode posx="73.75" posy="151.25" ID="0" size="120,40.6866666666667" class="">
+      <var name="noStartState" desc="不进入SkillStart状态" type="System.Boolean" val="False" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </StartNode>
+    <SoundNode posx="251.555555555556" posy="145.666666666667" ID="5" size="120,40.6866666666667" class="">
+      <var name="AudioPath" desc="音效路径" type="System.String" val="event:/Voice/duoluotianshi/death" />
+      <var name="PlayTime" desc="播放时长(万单位)" type="System.Int32" val="0" />
+      <var name="DelayTime" desc="延时时长(万单位)" type="System.Int32" val="0" />
+      <var name="Volumn" desc="音量" type="System.Single" val="0" />
+      <var name="loop" desc="是否循环" type="System.Boolean" val="False" />
+      <var name="stopWhenTimeOver" desc="时间到停止" type="System.Boolean" val="False" />
+      <var name="BindObject" desc="绑定物体" type="System.String" val="Attacker" />
+      <var name="bFlowBind" desc="跟随绑定物体" type="System.Boolean" val="False" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </SoundNode>
+  </Nodes>
+  <Connections>
+    <conn>
+      <src node_id="0" name="output" />
+      <dst node_id="5" name="input" />
+    </conn>
+  </Connections>
+  <TempVar />
+  <TemplateVar />
+</Root>

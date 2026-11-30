@@ -1,0 +1,340 @@
+{
+ "stats": {
+  "fbx_mb": 9.12,
+  "icons": 8,
+  "audio": 3,
+  "audio_kb": 56.8,
+  "fx_tex": 44,
+  "fx_mesh": 4,
+  "xml": 38,
+  "fx_mat": 28,
+  "anims": 13,
+  "skin_base": 6,
+  "skin_pbr": 22,
+  "raw_files": 332,
+  "raw_mb": 26.6
+ },
+ "manifest": [
+  {
+   "file": "H_luxifa_attack01_fire.xml",
+   "fx": [
+    "prefab/DLDeffect/LuXiFa_attack01_fire",
+    "prefab/DLDeffect/LuXiFa_attack02_fire",
+    "prefab/DLDeffect/LuXiFa_attack03_fire"
+   ],
+   "snd": [
+    "event:/Hero_attack/futou",
+    "event:/Hero_voice/Duoluotianshi",
+    "event:/Hit/Meat_hit"
+   ],
+   "anim": [
+    "attack01",
+    "attack02",
+    "attack03"
+   ]
+  },
+  {
+   "file": "H_luxifa_attack01_fire_pifu01.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_attack01_fire_pifu02.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_attack01_fire_pifu03.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_attack01_fire_pifu04.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_attack02_fire.xml",
+   "fx": [
+    "Prefab/DLDEffect/LuXiFa_attack01_hit",
+    "Prefab/DLDEffect/LuXiFa_skilla01_hit",
+    "prefab/DLDeffect/LuXiFa_attack01_fire",
+    "prefab/DLDeffect/LuXiFa_attack02_fire",
+    "prefab/DLDeffect/LuXiFa_attack03_fire"
+   ],
+   "snd": [
+    "event:/Hero_attack/futou",
+    "event:/Hero_voice/Duoluotianshi",
+    "event:/Hit/Axe_hit"
+   ],
+   "anim": [
+    "attack01",
+    "attack02",
+    "attack03"
+   ]
+  },
+  {
+   "file": "H_luxifa_attack02_fire_pifu01.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_attack02_fire_pifu02.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_attack02_fire_pifu03.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_attack02_fire_pifu04.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_attack03_fire.xml",
+   "fx": [
+    "prefab/DLDeffect/LuXiFa_attack01_fire",
+    "prefab/DLDeffect/LuXiFa_attack02_fire",
+    "prefab/DLDeffect/LuXiFa_attack03_fire"
+   ],
+   "snd": [
+    "event:/Hero_attack/futou",
+    "event:/Hero_voice/Duoluotianshi",
+    "event:/Hit/Axe_hit"
+   ],
+   "anim": [
+    "attack01",
+    "attack02",
+    "attack03"
+   ]
+  },
+  {
+   "file": "H_luxifa_skilla01_buff.xml",
+   "fx": [
+    "prefab/DLDeffect/LuXiFa_skilla01_buff"
+   ],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla01_buff_pifu01.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla01_buff_pifu02.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla01_buff_pifu03.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla01_buff_pifu04.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla01_fire.xml",
+   "fx": [
+    "prefab/DLDeffect/LuXiFa_skilla01_fire"
+   ],
+   "snd": [
+    "event:/Hero_Skill/Duoluotianshi_skillA"
+   ],
+   "anim": [
+    "cast"
+   ]
+  },
+  {
+   "file": "H_luxifa_skilla01_fire_pifu01.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla01_fire_pifu02.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla01_fire_pifu03.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla01_fire_pifu04.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla02_buff.xml",
+   "fx": [
+    "Prefab/DLDEffect/LuXiFa_skilla02_jiansu"
+   ],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla02_fire.xml",
+   "fx": [
+    "Prefab/DLDEffect/SelectRound02_green_note",
+    "Prefab/DLDEffect/SelectRound02_red_note",
+    "prefab/DLDeffect/LuXiFa_attack01_hit",
+    "prefab/DLDeffect/LuXiFa_skilla02_start",
+    "prefab/DLDeffect/LuXiFa_skilla02_state"
+   ],
+   "snd": [
+    "event:/Hero_Skill/Duoluotianshi_skillB",
+    "event:/Hero_voice/Duoluotianshi_skill",
+    "event:/Hit/Light"
+   ],
+   "anim": [
+    "spell01"
+   ]
+  },
+  {
+   "file": "H_luxifa_skilla02_fire_pifu01.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla02_fire_pifu02.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla02_fire_pifu03.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla02_fire_pifu04.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla03_buff.xml",
+   "fx": [
+    "prefab/DLDeffect/LuXiFa_skilla03_chibang",
+    "prefab/DLDeffect/LuXiFa_skilla03_jianguang",
+    "prefab/DLDeffect/LuXiFa_skilla03_state"
+   ],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla03_buff_pifu01.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla03_buff_pifu02.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla03_buff_pifu03.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla03_buff_pifu04.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla03_fire.xml",
+   "fx": [
+    "Prefab/DLDEffect/SelectRound02_green_note",
+    "Prefab/DLDEffect/SelectRound02_red_note",
+    "prefab/DLDeffect/LuXiFa_skilla03_fire"
+   ],
+   "snd": [
+    "event:/Hero_Skill/Duoluotianshi_skillC",
+    "event:/Voice/duoluotianshi/skill"
+   ],
+   "anim": [
+    "spell03"
+   ]
+  },
+  {
+   "file": "H_luxifa_skilla03_fire_pifu01.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla03_fire_pifu02.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla03_fire_pifu03.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "H_luxifa_skilla03_fire_pifu04.xml",
+   "fx": [],
+   "snd": [],
+   "anim": []
+  },
+  {
+   "file": "luxifa_die.xml",
+   "fx": [],
+   "snd": [
+    "event:/Voice/duoluotianshi/death"
+   ],
+   "anim": []
+  }
+ ],
+ "icons": [
+  [
+   "h_luxifa_p01",
+   "普攻"
+  ],
+  [
+   "h_luxifa_skill01",
+   "技能1"
+  ],
+  [
+   "h_luxifa_skill02",
+   "技能2"
+  ],
+  [
+   "h_luxifa_skill03",
+   "技能3"
+  ]
+ ]
+}

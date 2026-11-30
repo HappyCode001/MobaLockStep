@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root type="template">
+  <RefPath path="SkillFlow\SkillA\H_luxifa_skilla02_fire.xml" />
+  <Modify>
+    <value export_name="effect01" type="System.String" val="prefab/DLDeffect/LuXiFa_skilla02_start_pifu04" />
+    <value export_name="effect02" type="System.String" val="prefab/DLDeffect/LuXiFa_skilla02_state_pifu04" />
+    <value export_name="effect03" type="System.String" val="prefab/DLDeffect/LuXiFa_attack01_hit_pifu04" />
+    <value export_name="effect04" type="System.String" val="prefab/DLDeffect/LuXiFa_skilla02_end_pifu04" />
+    <value export_name="音频01" type="System.String" val="" />
+    <value export_name="音频02" type="System.String" val="" />
+  </Modify>
+</Root>

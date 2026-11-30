@@ -10,7 +10,7 @@ public class ResolvingPakege : MonoBehaviour
 
 	public static ResolvingPakege Instant;
 
-	public GameObject room;
+	
 
 	private int count = 0;
 

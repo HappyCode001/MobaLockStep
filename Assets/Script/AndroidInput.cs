@@ -98,7 +98,12 @@ public class AndroidInput : MonoBehaviour
 			byte[] array = new byte[bytes.Length + MessageExtensions.ToByteArray((IMessage)(object)heroPosition).Length];
 			Buffer.BlockCopy(bytes, 0, array, 0, bytes.Length);
 			Buffer.BlockCopy(MessageExtensions.ToByteArray((IMessage)(object)heroPosition), 0, array, bytes.Length, MessageExtensions.ToByteArray((IMessage)(object)heroPosition).Length);
-			GameManeger.Instance.KcpClient.SendAsync(array, array.Length);
+			// ★ [修复] 同上：GameManeger.KcpClient 在 Awake 顺序不当时为 null，这里不能让采样抛异常
+			KcpClient net = KcpClient.Instance;
+			if (net != null)
+			{
+				net.SendAsync(array, array.Length);
+			}
 			attack = false;
 			skill_1 = false;
 			FrameId++;

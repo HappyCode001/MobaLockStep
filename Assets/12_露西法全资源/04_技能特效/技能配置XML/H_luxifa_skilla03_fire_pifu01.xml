@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root type="template">
+  <RefPath path="SkillFlow\SkillA\H_luxifa_skilla03_fire.xml" />
+  <Modify>
+    <value export_name="effect01" type="System.String" val="event:/Voice/gdragon/skill;event:/Hero_Skill/Duoluotianshi_skillC" />
+    <value export_name="effect02" type="System.String" val="prefab/DLDeffect/LuXiFa_skilla03_fire_pifu01" />
+    <value export_name="effect03" type="System.String" val="prefab/DLDeffect/LuXiFa_skilla03_fire_pifu01" />
+	<value export_name="音频01" type="System.String" val="AudioEvent/Voice/gdragon/skill" />
+  </Modify>
+</Root>
