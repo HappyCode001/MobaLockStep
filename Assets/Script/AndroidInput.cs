@@ -1,3 +1,5 @@
+// 职责：移动端输入采样：虚拟摇杆/攻击/技能按钮 → 15Hz 生成 HeroPosition
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 using Google.Protobuf;
 using UnityEngine;
@@ -32,10 +34,6 @@ public class AndroidInput : MonoBehaviour
 
 	private void OnEnable()
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Expected Obj, but got Unknown
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Expected Obj, but got Unknown
 		if (skillButton != null)
 		{
 			skillButton.onDown.AddListener((UnityAction)OnJump);
@@ -58,10 +56,6 @@ public class AndroidInput : MonoBehaviour
 
 	private void OnDisable()
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Expected Obj, but got Unknown
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Expected Obj, but got Unknown
 		if (skillButton != null)
 		{
 			skillButton.onDown.RemoveListener((UnityAction)OnJump);
@@ -79,13 +73,6 @@ public class AndroidInput : MonoBehaviour
 
 	private void Update()
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 		Vector2 val = (joystick != null ? joystick.Value : Vector2.zero);
 		if (val.sqrMagnitude < 0.0001f)
 		{

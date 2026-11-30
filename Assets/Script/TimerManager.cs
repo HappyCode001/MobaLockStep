@@ -1,3 +1,5 @@
+// 职责：帧级倒计时回调队列（攻击第 4 帧判定）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 using System.Collections.Generic;
 using UnityEngine;

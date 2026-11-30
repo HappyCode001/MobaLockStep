@@ -1,3 +1,5 @@
+// 职责：KCP 客户端：连接/收发/重连/追帧请求/裸 UDP RTT/延迟显示
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 using System.Buffers;
 using System.Collections.Generic;
@@ -74,8 +76,6 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 
 	private void Awake()
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Expected Obj, but got Unknown
 		Instance = this;
 		EnableTimerResolution();
 		resolving = ResolvingPakege.Instant;

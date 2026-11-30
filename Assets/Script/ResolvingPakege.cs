@@ -1,3 +1,5 @@
+// 职责：收包→主线程分发（mesType 0/1/3，帧号校验）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 using System.Collections.Concurrent;
 using UnityEngine;

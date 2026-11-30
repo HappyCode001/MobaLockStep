@@ -1,3 +1,5 @@
+// 职责：对局总入口：英雄表/输入分发/快照/同步校验/HUD/帧率
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System.Collections.Generic;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -46,8 +48,6 @@ public class GameManeger : MonoBehaviour
 
 	private void Awake()
 	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Expected Obj, but got Unknown
 		Instance = this;
 		ApplyFrameRate();
 		PhysicsWorld = new PhysicsWorld();
@@ -87,38 +87,6 @@ public class GameManeger : MonoBehaviour
 
 	private void OnGUI()
 	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Expected Obj, but got Unknown
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0234: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0267: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0288: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0295: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0329: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0377: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0396: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
 		if (!((Object)(object)KcpClient.Instance == (Object)null))
 		{
 			if (hudStyle == null)
@@ -311,7 +279,6 @@ public class GameManeger : MonoBehaviour
 
 	public void InitHero_Local()
 	{
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		HostHero = Object.Instantiate<GameObject>(HostHeroPF);
 		RemoteHero = Object.Instantiate<GameObject>(RemoteHeroPF);
 		Master = Object.Instantiate<GameObject>(MasterFp);
@@ -321,10 +288,6 @@ public class GameManeger : MonoBehaviour
 
 	public void InitHero(PlayerList list)
 	{
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0266: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026d: Invalid comparison between Unknown and I4
 		foreach (Hero value2 in HeroTb.Values)
 		{
 			if ((Object)(object)value2 != (Object)null)
@@ -418,3 +381,5 @@ public class GameManeger : MonoBehaviour
 		}
 	}
 }
+
+// [�ָ�] �����ʲ�ˢ��

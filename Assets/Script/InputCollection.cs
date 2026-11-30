@@ -1,3 +1,5 @@
+// 职责：键盘输入 15Hz 采样（减周期写法，恒 15Hz）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 using System.Collections.Generic;
 using Google.Protobuf;

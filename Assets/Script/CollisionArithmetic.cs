@@ -1,3 +1,5 @@
+// 职责：碰撞检测与解算（圆/圆、扇形、盒）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 using UnityEngine;
 
@@ -120,10 +122,6 @@ public static class CollisionArithmetic
 
 	private static bool CircleVsCircle(Circle ca, Circle cb, out FPVector2 normal, out FP depth)
 	{
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
 		normal = FPVector2.Zero;
 		depth = FP.Zero;
 		FPVector2 fPVector = cb.pos - ca.pos;

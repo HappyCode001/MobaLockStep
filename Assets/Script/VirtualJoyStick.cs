@@ -1,3 +1,5 @@
+// 职责：移动端虚拟摇杆（uGUI EventSystem 拖拽）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -40,15 +42,6 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 
 	private void Awake()
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Expected Obj, but got Unknown
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Invalid comparison between Unknown and I4
-		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
 		_area = (RectTransform)((Component)this).transform;
 		Canvas componentInParent = ((Component)this).GetComponentInParent<Canvas>();
 		if ((Object)(object)componentInParent != (Object)null && (int)componentInParent.renderMode > 0)
@@ -71,7 +64,6 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 
 	public void OnPointerDown(PointerEventData e)
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		if (!_tracking)
 		{
 			_tracking = true;
@@ -82,7 +74,6 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 
 	public void OnDrag(PointerEventData e)
 	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		if (_tracking)
 		{
 			UpdateValue(e.position);
@@ -91,8 +82,6 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 
 	public void OnPointerUp(PointerEventData e)
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		if (_tracking)
 		{
 			_tracking = false;
@@ -107,28 +96,6 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 
 	private void UpdateValue(Vector2 screenPos)
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
 		Vector2 val = default;
 		if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_area, screenPos, _uiCamera, out val))
 		{
@@ -161,8 +128,6 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 
 	private void OnDisable()
 	{
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		_tracking = false;
 		IsHeld = false;
 		Value = Vector2.zero;

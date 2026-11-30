@@ -1,3 +1,5 @@
+// 职责：Animator 访问器：缓存 animator 引用，统一参数/触发器访问
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using UnityEngine;
 
 public class AnimatorContror : MonoBehaviour

@@ -1,3 +1,5 @@
+// 职责：遗留测试脚本，可删除
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using UnityEngine;
 
 public class StratTest : MonoBehaviour
@@ -30,11 +32,6 @@ public class StratTest : MonoBehaviour
 
 	private void Update()
 	{
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
 		float axis = Input.GetAxis("Vertical");
 		float axis2 = Input.GetAxis("Horizontal");
 		float axis3 = Input.GetAxis("Mouse X");

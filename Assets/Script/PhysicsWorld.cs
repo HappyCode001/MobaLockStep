@@ -1,3 +1,5 @@
+// 职责：物理世界：步进、重力/摩擦力、O(n²) 碰撞检测
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System.Collections.Generic;
 
 public class PhysicsWorld

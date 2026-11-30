@@ -1,3 +1,5 @@
+// 职责：相机平滑跟随
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -18,13 +20,6 @@ public class MOBACameraFollow : MonoBehaviour
 
 	private void LateUpdate()
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 		if (!((Object)(object)_target == (Object)null))
 		{
 			Vector3 val = _target.position + _offset;
@@ -34,15 +29,11 @@ public class MOBACameraFollow : MonoBehaviour
 
 	public void SetTarget(Transform t)
 	{
-		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		_target = t;
 		_velocity = Vector3.zero;
 	}
 
 	public MOBACameraFollow()
 	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

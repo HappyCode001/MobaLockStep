@@ -1,3 +1,5 @@
+// 职责：Q16.16 定点数（long Raw，逻辑层唯一数值类型）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 
 public struct FP : IEquatable<FP>, IComparable<FP>

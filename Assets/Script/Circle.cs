@@ -1,3 +1,5 @@
+// 职责：圆形碰撞形状（GetDirect 返回朝向单位向量，度制）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 
 public class Circle : Shape

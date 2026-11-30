@@ -1,3 +1,5 @@
+// 职责：逻辑物理体：位置/速度/角度/质量/碰撞形状（逻辑真值，表现层只读）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -55,9 +57,6 @@ public class Body
 
 	public Vector3 ToVecter3()
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		return position.ToVecter3();
 	}
 

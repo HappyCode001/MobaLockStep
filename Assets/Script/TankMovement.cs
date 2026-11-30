@@ -1,3 +1,5 @@
+// 职责：遗留测试脚本（坦克移动实验），可删除
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -41,7 +43,6 @@ public class TankMovement : MonoBehaviour
 
 	private void FixedUpdate()
 	{
-		//IL_098c: Unknown result type (might be due to invalid IL or missing references)
 		_tick++;
 		byte b = 0;
 		if (!_isReplaying)

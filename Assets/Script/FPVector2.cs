@@ -1,3 +1,5 @@
+// 职责：定点二维向量（x/z 平面）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using UnityEngine;
 
 public struct FPVector2
@@ -24,17 +26,11 @@ public struct FPVector2
 
 	public Vector3 ToVecter3()
 	{
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		return new Vector3(x.ToFloat(), 0f, z.ToFloat());
 	}
 
 	public Vector2 ToVecter2()
 	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		return new Vector2(x.ToFloat(), z.ToFloat());
 	}
 

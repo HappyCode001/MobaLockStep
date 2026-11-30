@@ -1,3 +1,5 @@
+// 职责：移动端按钮（按下/抬起 → 输入标志）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;

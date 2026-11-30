@@ -1,3 +1,5 @@
+// 职责：遗留测试脚本，可删除
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using UnityEngine;
 
 public class test : MonoBehaviour
@@ -33,12 +35,6 @@ public class test : MonoBehaviour
 
 	private void Update()
 	{
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 		pos1 = GameManeger.Instance.PhysicsWorld.bodies[0].position.ToVecter3();
 		pos2 = GameManeger.Instance.PhysicsWorld.bodies[1].position.ToVecter3();
 		pos3 = GameManeger.Instance.PhysicsWorld.bodies[2].position.ToVecter3();

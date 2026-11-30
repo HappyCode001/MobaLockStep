@@ -1,3 +1,5 @@
+// 职责：定点三角函数（参数/返回均为「度」，360 项查表）
+// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
 using System;
 
 public static class FPMathf
