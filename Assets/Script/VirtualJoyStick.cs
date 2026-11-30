@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using Object = UnityEngine.Object;
 
 public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemHandler, IDragHandler, IPointerUpHandler
 {
@@ -21,20 +22,17 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 
 	private bool _tracking;
 
+	private Vector2 _value;
+
 	public Vector2 Value
 	{
-		[CompilerGenerated]
 		get
 		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			return field;
+			return _value;
 		}
-		[CompilerGenerated]
 		private set
 		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-			field = value;
+			_value = value;
 		}
 	}
 
@@ -132,7 +130,7 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
 		Vector2 val = default;
-		if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_area, screenPos, _uiCamera, ref val))
+		if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_area, screenPos, _uiCamera, out val))
 		{
 			return;
 		}

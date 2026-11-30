@@ -1,12 +1,18 @@
 using System;
 
-public struct FP(long rawValue) : IEquatable<FP>, IComparable<FP>
+public struct FP : IEquatable<FP>, IComparable<FP>
 {
 	public const int SHIFT = 16;
 
 	private const long SCALE = 65536L;
 
-	public long Raw = rawValue;
+	public long Raw;
+
+	// ★ [恢复] ILSpy 输出了 C# 12 主构造函数，Unity 2022.3 只支持 C# 9，改回显式构造函数
+	public FP(long rawValue)
+	{
+		Raw = rawValue;
+	}
 
 	public static FP Zero => new FP(0L);
 

@@ -2,6 +2,7 @@ using System;
 using Google.Protobuf;
 using UnityEngine;
 using UnityEngine.Events;
+using Object = UnityEngine.Object;
 
 public class AndroidInput : MonoBehaviour
 {
@@ -35,11 +36,11 @@ public class AndroidInput : MonoBehaviour
 		//IL_002c: Expected Obj, but got Unknown
 		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0058: Expected Obj, but got Unknown
-		if (Object.op_Implicit((Object)(object)skillButton))
+		if (skillButton != null)
 		{
 			skillButton.onDown.AddListener((UnityAction)OnJump);
 		}
-		if (Object.op_Implicit((Object)(object)attackButton))
+		if (attackButton != null)
 		{
 			attackButton.onDown.AddListener((UnityAction)OnAttack);
 		}
@@ -61,11 +62,11 @@ public class AndroidInput : MonoBehaviour
 		//IL_002c: Expected Obj, but got Unknown
 		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0058: Expected Obj, but got Unknown
-		if (Object.op_Implicit((Object)(object)skillButton))
+		if (skillButton != null)
 		{
 			skillButton.onDown.RemoveListener((UnityAction)OnJump);
 		}
-		if (Object.op_Implicit((Object)(object)attackButton))
+		if (attackButton != null)
 		{
 			attackButton.onDown.RemoveListener((UnityAction)OnAttack);
 		}
@@ -85,7 +86,7 @@ public class AndroidInput : MonoBehaviour
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		Vector2 val = (Object.op_Implicit((Object)(object)joystick) ? joystick.Value : Vector2.zero);
+		Vector2 val = (joystick != null ? joystick.Value : Vector2.zero);
 		if (val.sqrMagnitude < 0.0001f)
 		{
 			val = Vector2.zero;

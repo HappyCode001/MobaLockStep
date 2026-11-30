@@ -12,6 +12,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Google.Protobuf;
 using UnityEngine;
+using Object = UnityEngine.Object;
+using Debug = UnityEngine.Debug;
 
 public class KcpClient : MonoBehaviour, IKcpCallback
 {
@@ -29,7 +31,8 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 
 	public uint conv;
 
-	public Kcp kcp;
+	// ★ [恢复] 客户端实际引用的类型是 SimpleSegManager.Kcp（IL 实证），ILSpy 丢了类型限定
+	public SimpleSegManager.Kcp kcp;
 
 	public IPEndPoint EndPoint;
 
@@ -77,7 +80,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 		EnableTimerResolution();
 		resolving = ResolvingPakege.Instant;
 		client = new UdpClient(0);
-		kcp = new Kcp(conv, (IKcpCallback)(object)this, (IRentable)null);
+		kcp = new SimpleSegManager.Kcp(conv, (IKcpCallback)(object)this, (IRentable)null);
 		((KcpCore<KcpSegment>)(object)kcp).NoDelay(1, 10, 2, 1);
 		if (IsLocal)
 		{
@@ -99,15 +102,14 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 		{
 			while (!Token.IsCancellationRequested)
 			{
-				Kcp val = kcp;
+				SimpleSegManager.Kcp val = kcp;
 				DateTimeOffset utcNow = DateTimeOffset.UtcNow;
-				((KcpCore<KcpSegment>)(object)val).Update(ref utcNow);
+				((KcpCore<KcpSegment>)(object)val).Update(in utcNow);
 				var (memoryOwner, length) = ((Kcp<KcpSegment>)(object)kcp).TryRecv();
 				if (memoryOwner != null)
 				{
-					Span<byte> span = memoryOwner.Memory.Span;
-					span = span.Slice(0, length);
-					byte[] res = span.ToArray();
+					// C# 9 的 async 方法里不能声明 Span 局部变量（ILSpy 拆出来的），合并成表达式
+					byte[] res = memoryOwner.Memory.Span.Slice(0, length).ToArray();
 					memoryOwner.Dispose();
 					resolving.MesEnqueue(res);
 				}
@@ -173,7 +175,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 			}
 			await Task.Delay(500);
 			client = new UdpClient(0);
-			kcp = new Kcp(conv, (IKcpCallback)(object)this, (IRentable)null);
+			kcp = new SimpleSegManager.Kcp(conv, (IKcpCallback)(object)this, (IRentable)null);
 			((KcpCore<KcpSegment>)(object)kcp).NoDelay(1, 10, 2, 1);
 			lastRecvTime = Time.realtimeSinceStartup;
 			if ((Object)(object)ResolvingPakege.Instant != (Object)null)
