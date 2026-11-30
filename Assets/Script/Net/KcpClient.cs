@@ -291,6 +291,17 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 					kcp.Input(udpReceiveResult.Buffer);
 				}
 			}
+			catch (SocketException e) when (e.SocketErrorCode == SocketError.ConnectionReset
+				|| e.SocketErrorCode == SocketError.ConnectionRefused
+				|| e.SocketErrorCode == SocketError.NetworkReset)
+			{
+				// ★ [修复] Windows 的 UDP 特性：往「没人监听的端口」发包会回 ICMP 端口不可达，
+				// 下一次 ReceiveAsync 就抛 10054「远程主机强迫关闭了一个现有的连接」。
+				// 原来这里 break，收包循环直接死掉 —— 服务器一旦重启/没开，客户端就永久收不到包
+				//（2026-12-01 实测：服务端没起来时刷屏 10054，之后连重连都收不到回包）。
+				// 这不是致命错误，丢掉这个异常继续收即可。
+				continue;
+			}
 			catch (Exception e)
 			{
 				// 重连时会主动 Dispose 掉旧 socket，这种退出是预期行为，不用吓人

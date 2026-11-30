@@ -454,9 +454,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f5273e9160b9f94291918a8f347800a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  conv: 55
   IP: 
   IsLocal: 1
-  conv: 0
   ReconnectTimeout: 3
   LastFrame: -2147483648
   Replaying: 0
