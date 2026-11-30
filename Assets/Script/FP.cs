@@ -1,0 +1,133 @@
+using System;
+
+public struct FP(long rawValue) : IEquatable<FP>, IComparable<FP>
+{
+	public const int SHIFT = 16;
+
+	private const long SCALE = 65536L;
+
+	public long Raw = rawValue;
+
+	public static FP Zero => new FP(0L);
+
+	public static FP One => new FP(65536L);
+
+	public static FP FromFloat(float value)
+	{
+		return new FP((long)(value * 65536f));
+	}
+
+	public float ToFloat()
+	{
+		return (float)Raw / 65536f;
+	}
+
+	public static FP EPSLON()
+	{
+		return One / FromFloat(10000f);
+	}
+
+	public static FP Sqrt(FP value)
+	{
+		if (value.Raw <= 0)
+		{
+			return Zero;
+		}
+		FP fP = value;
+		for (int i = 0; i < 10; i++)
+		{
+			fP = (fP + value / fP) / FromInt(2);
+		}
+		return fP;
+	}
+
+	public static FP FromInt(int value)
+	{
+		return new FP((long)value * 65536L);
+	}
+
+	public static FP operator +(FP a, FP b)
+	{
+		return new FP(a.Raw + b.Raw);
+	}
+
+	public static FP operator -(FP a, FP b)
+	{
+		return new FP(a.Raw - b.Raw);
+	}
+
+	public static FP operator -(FP a)
+	{
+		return new FP(-a.Raw);
+	}
+
+	public static FP operator *(FP a, FP b)
+	{
+		return new FP(a.Raw * b.Raw >> 16);
+	}
+
+	public static FP operator /(FP a, FP b)
+	{
+		return new FP((a.Raw << 16) / b.Raw);
+	}
+
+	public static bool operator ==(FP a, FP b)
+	{
+		return a.Raw == b.Raw;
+	}
+
+	public static bool operator !=(FP a, FP b)
+	{
+		return a.Raw != b.Raw;
+	}
+
+	public static bool operator >(FP a, FP b)
+	{
+		return a.Raw > b.Raw;
+	}
+
+	public static bool operator <(FP a, FP b)
+	{
+		return a.Raw < b.Raw;
+	}
+
+	public static bool operator >=(FP a, FP b)
+	{
+		return a.Raw >= b.Raw;
+	}
+
+	public static bool operator <=(FP a, FP b)
+	{
+		return a.Raw <= b.Raw;
+	}
+
+	public static FP Abs(FP value)
+	{
+		return new FP((value.Raw < 0) ? (-value.Raw) : value.Raw);
+	}
+
+	public override bool Equals(object obj)
+	{
+		return obj is FP other && Equals(other);
+	}
+
+	public bool Equals(FP other)
+	{
+		return Raw == other.Raw;
+	}
+
+	public override int GetHashCode()
+	{
+		return Raw.GetHashCode();
+	}
+
+	public int CompareTo(FP other)
+	{
+		return Raw.CompareTo(other.Raw);
+	}
+
+	public override string ToString()
+	{
+		return ToFloat().ToString("F5");
+	}
+}
