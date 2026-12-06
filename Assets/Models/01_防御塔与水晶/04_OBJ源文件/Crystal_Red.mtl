@@ -1,0 +1,7 @@
+newmtl Crystal_Red
+Kd 1 1 1
+Ka 0.2 0.2 0.2
+Ks 0 0 0
+d 1
+illum 2
+map_Kd jidi_HD_d_red.png

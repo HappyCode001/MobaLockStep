@@ -1,0 +1,715 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1107445039966929095
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4361933240700658987}
+  m_Layer: 11
+  m_Name: qinglian_skilla03_fire01_pifu03
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4361933240700658987
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107445039966929095}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 660856838121471737}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1801920459684133311
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6827716968233541964}
+  - component: {fileID: 8271513601619372268}
+  - component: {fileID: 193580302147850394}
+  - component: {fileID: 8749744728994055024}
+  m_Layer: 11
+  m_Name: FXMakerNewPlanePrefab
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6827716968233541964
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801920459684133311}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071069, z: 0, w: 0.7071067}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 4, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 136794665621283125}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &8271513601619372268
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801920459684133311}
+  m_Mesh: {fileID: 4300000, guid: 4d9390eaa328886469ca508d6901541b, type: 2}
+--- !u!23 &193580302147850394
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801920459684133311}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 711ccba082634874aabd40517828f07f, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8749744728994055024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801920459684133311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67e3a0eded4e3b44fbfb3d04c632e5a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  motions:
+  - pathId: 56402
+    enabled: 1
+    apply: 1
+    kind: NcCurveAnimation
+    scroll:
+      speedX: 0
+      speedY: 0
+      tilingX: 0
+      tilingY: 0
+    billboard:
+      cameraLookAt: 0
+      fixedObjectUp: 0
+      fixedStand: 0
+      frontAxis: 0
+    animation:
+      delay: 0
+      duration: 0.2
+      loop: 0
+      tracks:
+      - mode: 1
+        channelMask: 2
+        amount: -5
+        colorFrom: {r: 1, g: 1, b: 1, a: 1}
+        colorTo: {r: 1, g: 1, b: 1, a: 0}
+        curve:
+          keys:
+          - time: 0
+            value: 0
+            inTangent: 0
+            outTangent: 1
+          - time: 1
+            value: 1
+            inTangent: 1
+            outTangent: 0
+          preInfinity: 2
+          postInfinity: 2
+      - mode: 3
+        channelMask: 2
+        amount: 7
+        colorFrom: {r: 1, g: 1, b: 1, a: 1}
+        colorTo: {r: 1, g: 1, b: 1, a: 0}
+        curve:
+          keys:
+          - time: 0
+            value: 0
+            inTangent: 7.248868
+            outTangent: 7.248868
+          - time: 0.24962929
+            value: 0.8053338
+            inTangent: 0.7221569
+            outTangent: 0.7221569
+          - time: 1
+            value: 1
+            inTangent: 0.12552394
+            outTangent: 0.12552394
+          preInfinity: 2
+          postInfinity: 2
+      - mode: 6
+        channelMask: 8
+        amount: 1
+        colorFrom: {r: 1, g: 1, b: 1, a: 1}
+        colorTo: {r: 1, g: 1, b: 1, a: 0}
+        curve:
+          keys:
+          - time: 0
+            value: 0
+            inTangent: 0
+            outTangent: 0
+          - time: 0.6004919
+            value: -0.0010752082
+            inTangent: 0
+            outTangent: 0
+          - time: 1
+            value: 1
+            inTangent: 1
+            outTangent: 0
+          preInfinity: 2
+          postInfinity: 2
+    material:
+      flowEnabled: 0
+      speedX: 0
+      speedY: 0
+      delay: 0
+      duration: 0
+      bias: 0
+      rotation: 0
+      strength: 0
+      candidateTilesX: 0
+      candidateTilesY: 0
+      curve:
+        keys: []
+        preInfinity: 0
+        postInfinity: 0
+--- !u!1 &4527674644948837535
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 136794665621283125}
+  m_Layer: 11
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &136794665621283125
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4527674644948837535}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: -0.7071068}
+  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6827716968233541964}
+  - {fileID: 8280550650198844383}
+  m_Father: {fileID: 660856838121471737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5985783575677033668
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 606505541086429462}
+  m_Layer: 11
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &606505541086429462
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5985783575677033668}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8533488299694501455}
+  m_Father: {fileID: 660856838121471737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6862401070127557813
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8533488299694501455}
+  - component: {fileID: 5807182362627935284}
+  - component: {fileID: 5835004546604669374}
+  - component: {fileID: 2727055149477257494}
+  m_Layer: 11
+  m_Name: FXMakerNewPlanePrefab(Clone)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8533488299694501455
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6862401070127557813}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: -0.7071068}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 606505541086429462}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &5807182362627935284
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6862401070127557813}
+  m_Mesh: {fileID: 4300000, guid: 4d9390eaa328886469ca508d6901541b, type: 2}
+--- !u!23 &5835004546604669374
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6862401070127557813}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 471ba15efcae786498920eb74f04a6a4, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &2727055149477257494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6862401070127557813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67e3a0eded4e3b44fbfb3d04c632e5a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  motions:
+  - pathId: 56406
+    enabled: 1
+    apply: 1
+    kind: NcCurveAnimation
+    scroll:
+      speedX: 0
+      speedY: 0
+      tilingX: 0
+      tilingY: 0
+    billboard:
+      cameraLookAt: 0
+      fixedObjectUp: 0
+      fixedStand: 0
+      frontAxis: 0
+    animation:
+      delay: 0
+      duration: 0.3
+      loop: 0
+      tracks:
+      - mode: 3
+        channelMask: 15
+        amount: 2
+        colorFrom: {r: 1, g: 1, b: 1, a: 1}
+        colorTo: {r: 1, g: 1, b: 1, a: 0}
+        curve:
+          keys:
+          - time: 0
+            value: 0
+            inTangent: 0
+            outTangent: 1
+          - time: 1
+            value: 1
+            inTangent: 1
+            outTangent: 0
+          preInfinity: 2
+          postInfinity: 2
+      - mode: 6
+        channelMask: 8
+        amount: 1
+        colorFrom: {r: 1, g: 1, b: 1, a: 1}
+        colorTo: {r: 1, g: 1, b: 1, a: 0}
+        curve:
+          keys:
+          - time: 0
+            value: 0.4972497
+            inTangent: -2.5825932
+            outTangent: -2.5825932
+          - time: 0.3526294
+            value: 0.0011720322
+            inTangent: 0
+            outTangent: 0
+          - time: 1
+            value: 1
+            inTangent: 1
+            outTangent: 0
+          preInfinity: 2
+          postInfinity: 2
+    material:
+      flowEnabled: 0
+      speedX: 0
+      speedY: 0
+      delay: 0
+      duration: 0
+      bias: 0
+      rotation: 0
+      strength: 0
+      candidateTilesX: 0
+      candidateTilesY: 0
+      curve:
+        keys: []
+        preInfinity: 0
+        postInfinity: 0
+  - pathId: 56407
+    enabled: 1
+    apply: 1
+    kind: NcBillboard
+    scroll:
+      speedX: 0
+      speedY: 0
+      tilingX: 0
+      tilingY: 0
+    billboard:
+      cameraLookAt: 0
+      fixedObjectUp: 0
+      fixedStand: 0
+      frontAxis: 0
+    animation:
+      delay: 0
+      duration: 0
+      loop: 0
+      tracks: []
+    material:
+      flowEnabled: 0
+      speedX: 0
+      speedY: 0
+      delay: 0
+      duration: 0
+      bias: 0
+      rotation: 0
+      strength: 0
+      candidateTilesX: 0
+      candidateTilesY: 0
+      curve:
+        keys: []
+        preInfinity: 0
+        postInfinity: 0
+--- !u!1 &8123195753782259762
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8280550650198844383}
+  - component: {fileID: 1887094058427243480}
+  - component: {fileID: 7161350698392426668}
+  - component: {fileID: 1294054523502165702}
+  m_Layer: 11
+  m_Name: FXMakerNewPlanePrefab
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8280550650198844383
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8123195753782259762}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 4, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 136794665621283125}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &1887094058427243480
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8123195753782259762}
+  m_Mesh: {fileID: 4300000, guid: 4d9390eaa328886469ca508d6901541b, type: 2}
+--- !u!23 &7161350698392426668
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8123195753782259762}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 135d53953bb33f54c88d498181b526ec, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1294054523502165702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8123195753782259762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67e3a0eded4e3b44fbfb3d04c632e5a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  motions:
+  - pathId: 56404
+    enabled: 1
+    apply: 1
+    kind: NcCurveAnimation
+    scroll:
+      speedX: 0
+      speedY: 0
+      tilingX: 0
+      tilingY: 0
+    billboard:
+      cameraLookAt: 0
+      fixedObjectUp: 0
+      fixedStand: 0
+      frontAxis: 0
+    animation:
+      delay: 0
+      duration: 0.2
+      loop: 0
+      tracks:
+      - mode: 1
+        channelMask: 2
+        amount: -5
+        colorFrom: {r: 1, g: 1, b: 1, a: 1}
+        colorTo: {r: 1, g: 1, b: 1, a: 0}
+        curve:
+          keys:
+          - time: 0
+            value: 0
+            inTangent: 0
+            outTangent: 1
+          - time: 1
+            value: 1
+            inTangent: 1
+            outTangent: 0
+          preInfinity: 2
+          postInfinity: 2
+      - mode: 3
+        channelMask: 2
+        amount: 7
+        colorFrom: {r: 1, g: 1, b: 1, a: 1}
+        colorTo: {r: 1, g: 1, b: 1, a: 0}
+        curve:
+          keys:
+          - time: 0
+            value: 0
+            inTangent: 7.248868
+            outTangent: 7.248868
+          - time: 0.24962929
+            value: 0.8053338
+            inTangent: 0.7221569
+            outTangent: 0.7221569
+          - time: 1
+            value: 1
+            inTangent: 0.12552394
+            outTangent: 0.12552394
+          preInfinity: 2
+          postInfinity: 2
+      - mode: 6
+        channelMask: 8
+        amount: 1
+        colorFrom: {r: 1, g: 1, b: 1, a: 1}
+        colorTo: {r: 1, g: 1, b: 1, a: 0}
+        curve:
+          keys:
+          - time: 0
+            value: 0
+            inTangent: 0
+            outTangent: 0
+          - time: 0.6004919
+            value: -0.0010752082
+            inTangent: 0
+            outTangent: 0
+          - time: 1
+            value: 1
+            inTangent: 1
+            outTangent: 0
+          preInfinity: 2
+          postInfinity: 2
+    material:
+      flowEnabled: 0
+      speedX: 0
+      speedY: 0
+      delay: 0
+      duration: 0
+      bias: 0
+      rotation: 0
+      strength: 0
+      candidateTilesX: 0
+      candidateTilesY: 0
+      curve:
+        keys: []
+        preInfinity: 0
+        postInfinity: 0
+--- !u!1 &9022688300271606061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 660856838121471737}
+  m_Layer: 11
+  m_Name: pub
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &660856838121471737
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9022688300271606061}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 136794665621283125}
+  - {fileID: 606505541086429462}
+  m_Father: {fileID: 4361933240700658987}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

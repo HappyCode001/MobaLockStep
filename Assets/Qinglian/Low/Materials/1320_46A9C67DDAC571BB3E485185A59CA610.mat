@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 1320_46A9C67DDAC571BB3E485185A59CA610
+  m_Shader: {fileID: 4800000, guid: 1241e3bd3b7eea6458749f9fe8161d7a, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - MASK_ON
+  - _SEPARATEALPHA_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2400
+  stringTagMap:
+    RenderType: Transparent
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 2800000, guid: 8f61f12cee60a7846bf4951ed405aa57, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FlowTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 990b2cc20863db74a87c96c0e6d30833, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskTex:
+        m_Texture: {fileID: 2800000, guid: 581ecf160035e274d9092938861e6987, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaCtrl: 1
+    - _Brightness: 2
+    - _DstBlend: 10
+    - _Flow: 0
+    - _FlowRotate: 0
+    - _MaskRotate: 0
+    - _Rotate: 0
+    - _SeparateAlpha: 1
+    - _SrcBlend: 5
+    - _UseMask: 1
+    - _ZTest: 8
+    m_Colors:
+    - _Color: {r: 0.9558824, g: 0.81472975, b: 0.2249135, a: 1}
+    - _FlowUVParam: {r: 0, g: 0, b: 0, a: 1}
+    - _MaskUVParam: {r: 0, g: 0, b: 1, a: 1}
+    - _UVParam: {r: 0, g: 0, b: 1, a: 1}
+    - _UVTile: {r: 0, g: 0, b: 1, a: 1}
+  m_BuildTextureStacks: []

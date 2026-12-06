@@ -1,0 +1,1217 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 9
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.5, g: 0.51, b: 0.55, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 3
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 12
+  m_GIWorkflowMode: 1
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_FinalGather: 0
+    m_FinalGatherFiltering: 1
+    m_FinalGatherRayCount: 256
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 1
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 5
+    m_PVRFilteringGaussRadiusAO: 2
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &233941132
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 233941133}
+  m_Layer: 0
+  m_Name: Cast From
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &233941133
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233941132}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.25, y: 0, z: -1.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 469189461}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &389579648
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2063439679}
+    m_Modifications:
+    - target: {fileID: 2673125210410229334, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8715309143007783132, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+      propertyPath: m_Name
+      value: h_qinglian_pre
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+--- !u!1 &389579649 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8715309143007783132, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+  m_PrefabInstance: {fileID: 389579648}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &389579650 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7383005898235524294, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+  m_PrefabInstance: {fileID: 389579648}
+  m_PrefabAsset: {fileID: 0}
+--- !u!111 &389579651 stripped
+Animation:
+  m_CorrespondingSourceObject: {fileID: 979294268801898516, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+  m_PrefabInstance: {fileID: 389579648}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &469189458
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 469189461}
+  - component: {fileID: 469189460}
+  - component: {fileID: 469189459}
+  m_Layer: 0
+  m_Name: Qinglian VFX Preview
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &469189459
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469189458}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &469189460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469189458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d127adac7879e8b4989540d2db25066c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hero:
+    asset: Qinglian
+    name: "\u7389\u9762\u5251\u9B54"
+    prefix: h_qinglian
+    models:
+    - h_qinglian_pre
+    - h_qinglian_pre_low
+    - h_qinglian_t01_pre
+    - h_qinglian_t01_pre_low
+    audio:
+      attack: Qinglian_attack.mp3
+      A: Qinglian_A.mp3
+      B: Qinglian_B.mp3
+      C: Qinglian_C.mp3
+      voice: Qinglian_voice.mp3
+      alt: Qinglian_alt.mp3
+    attack:
+      name: "\u666E\u653B \u523A"
+      duration: 1
+      sound: attack
+      stages:
+      - time: 0
+        key: 
+        anchor: 0
+        attach: 0
+        life: 1
+        anim: attack01
+      - time: 0.12
+        key: qinglian_attack01_fire
+        anchor: 0
+        attach: 1
+        life: 1
+        anim: 
+      - time: 0.12
+        key: qinglian_attack01_hit
+        anchor: 1
+        attach: 0
+        life: 1
+        anim: 
+    skills:
+    - name: "\u5341\u6B65\u4E00\u6740"
+      duration: 1.4
+      sound: A
+      stages:
+      - time: 0
+        key: 
+        anchor: 0
+        attach: 0
+        life: 1
+        anim: spell01_start
+      - time: 0.5
+        key: qinglian_skilla01_fire
+        anchor: 0
+        attach: 1
+        life: 1.5
+        anim: 
+      - time: 0.5
+        key: qinglian_attack01_hit
+        anchor: 1
+        attach: 0
+        life: 1
+        anim: 
+      - time: 0.6
+        key: qinglian_skilla01_end
+        anchor: 0
+        attach: 1
+        life: 1.5
+        anim: spell01_end
+    - name: "\u5203\u95EA\u8BE1\u672F"
+      duration: 1.4
+      sound: B
+      stages:
+      - time: 0.1
+        key: qinglian_skilla02_fire
+        anchor: 0
+        attach: 1
+        life: 2
+        anim: spell02
+      - time: 0.45
+        key: qinglian_skilla02_wepon
+        anchor: 0
+        attach: 1
+        life: 1.5
+        anim: 
+    - name: "\u9B3C\u821E\u65A9"
+      duration: 1.8
+      sound: C
+      stages:
+      - time: 0
+        key: 
+        anchor: 0
+        attach: 0
+        life: 1
+        anim: spell03
+      - time: 0.45
+        key: qinglian_skilla03_fire01
+        anchor: 0
+        attach: 1
+        life: 1.5
+        anim: 
+      - time: 0.55
+        key: qinglian_skilla03_start
+        anchor: 1
+        attach: 0
+        life: 1.2
+        anim: 
+      - time: 0.85
+        key: qinglian_skilla03_fire
+        anchor: 1
+        attach: 0
+        life: 1.5
+        anim: 
+      - time: 0.85
+        key: qinglian_skilla03_end
+        anchor: 1
+        attach: 0
+        life: 1.5
+        anim: 
+      - time: 0.95
+        key: 
+        anchor: 0
+        attach: 0
+        life: 1
+        anim: spell03_end
+  highCatalog:
+  - key: qinglian_attack01_fire
+    prefab: {fileID: 5078576536859967528, guid: a2bda0ce3f1a5a046abb16ef0b82027a, type: 3}
+  - key: qinglian_attack01_fire_gold
+    prefab: {fileID: 1240633345345956274, guid: fadafa01ee1d042439657010e91509ff, type: 3}
+  - key: qinglian_attack01_fire_pf02
+    prefab: {fileID: 1518431556045099502, guid: 7f127093fda0c524ab85574852801ef5, type: 3}
+  - key: qinglian_attack01_fire_pifu01
+    prefab: {fileID: 4746796948044584091, guid: 07bae24b66994354fbfed90ff9efea42, type: 3}
+  - key: qinglian_attack01_fire_pifu03
+    prefab: {fileID: 9121518078649382752, guid: 893e05237c6a4f54ab94663a9fe910b1, type: 3}
+  - key: qinglian_attack01_hit
+    prefab: {fileID: 5132572630831266910, guid: bf239ad05469e1f4db90221d2cc5d862, type: 3}
+  - key: qinglian_attack01_hit_gold
+    prefab: {fileID: 160741533558568801, guid: a9af9697257680248bd8a288365f7440, type: 3}
+  - key: qinglian_attack01_hit_pf02
+    prefab: {fileID: 9196364933832785820, guid: 5fda41bb8b8f2ed449942a1a01a57828, type: 3}
+  - key: qinglian_attack01_hit_pifu01
+    prefab: {fileID: 8006917182081411249, guid: a494a975ad8c9a443adcc06651d04a3a, type: 3}
+  - key: qinglian_attack01_hit_pifu03
+    prefab: {fileID: 3854215516437259784, guid: 0973154e2c63ffd4083a4bdad36f2510, type: 3}
+  - key: qinglian_attack02_fire
+    prefab: {fileID: 1201926894870805824, guid: 92845ef9bd3c0054a9817f702643c6f6, type: 3}
+  - key: qinglian_attack02_fire_gold
+    prefab: {fileID: 4067053775543530384, guid: e8506fdbcd2604546b680091cc395ec4, type: 3}
+  - key: qinglian_attack02_fire_pf02
+    prefab: {fileID: 8540762468846817371, guid: 6653c3652454e5b41a40bf71055f2555, type: 3}
+  - key: qinglian_attack02_fire_pifu01
+    prefab: {fileID: 3635749485266350638, guid: 5a39e8dd7d5f43e4aaf7485d8f031f89, type: 3}
+  - key: qinglian_attack02_fire_pifu03
+    prefab: {fileID: 958827794589427386, guid: 93e501fb04357cf4d82973f863f45ad0, type: 3}
+  - key: qinglian_attack03_fire
+    prefab: {fileID: 6077110073959334164, guid: afe9143b7a9c2b54f9a22cb172472366, type: 3}
+  - key: qinglian_attack03_fire_gold
+    prefab: {fileID: 9063096418565449591, guid: 7aa8114c7a2bf414e84d8a53d354f3b8, type: 3}
+  - key: qinglian_attack03_fire_pf02
+    prefab: {fileID: 5011833650328609479, guid: 777870df3e0dc944fbdd6fe64f22bbc7, type: 3}
+  - key: qinglian_attack03_fire_pifu01
+    prefab: {fileID: 655333269524410642, guid: 089d53544863aa542b882129e9a3bcc1, type: 3}
+  - key: qinglian_attack03_fire_pifu03
+    prefab: {fileID: 6245690328003716790, guid: a5ea5a04df0fdff45888c670b02ed0f9, type: 3}
+  - key: qinglian_skilla01_end
+    prefab: {fileID: 6101152391950937916, guid: ba3c3111ffacc554bacc4b674982f512, type: 3}
+  - key: qinglian_skilla01_end_gold
+    prefab: {fileID: 1991850340719196650, guid: 65f180b5393ff5b4dbdecf0f2ea7c711, type: 3}
+  - key: qinglian_skilla01_end_pf02
+    prefab: {fileID: 323947236289631779, guid: 3d97a3ac238f7bf4f84768e502192d2f, type: 3}
+  - key: qinglian_skilla01_end_pifu01
+    prefab: {fileID: 6798869497545005218, guid: 0420b356394280044baee6feaea74c60, type: 3}
+  - key: qinglian_skilla01_end_pifu03
+    prefab: {fileID: 218479872129249680, guid: 484e44e8207e9ec4393031602c9c4200, type: 3}
+  - key: qinglian_skilla01_fire
+    prefab: {fileID: 4168470145499513716, guid: fe4e32d9cbd9eda409dd13823f5ba515, type: 3}
+  - key: qinglian_skilla01_fire_gold
+    prefab: {fileID: 1579302730684905332, guid: 62d57b1be9927f34b830f812311a8e31, type: 3}
+  - key: qinglian_skilla01_fire_pf02
+    prefab: {fileID: 8591806973835071918, guid: 70502657cbd202d4a9c23674ea2bf063, type: 3}
+  - key: qinglian_skilla01_fire_pifu01
+    prefab: {fileID: 4947192817092395750, guid: 29b3600bade045a4aa70049628cb71fe, type: 3}
+  - key: qinglian_skilla01_fire_pifu03
+    prefab: {fileID: 8250744665690615550, guid: b067c406977e16f4995ccccfd96a4491, type: 3}
+  - key: qinglian_skilla02_end
+    prefab: {fileID: 826109393726694084, guid: 36bf4d076388ea94bae33958fb9b867b, type: 3}
+  - key: qinglian_skilla02_end_gold
+    prefab: {fileID: 3918434982328117701, guid: 7b08066fe0086854f97b9e436eff6fc6, type: 3}
+  - key: qinglian_skilla02_end_pf02
+    prefab: {fileID: 3169764137851232308, guid: 8bb7353a2f6f0694995cdf0f13ea266d, type: 3}
+  - key: qinglian_skilla02_end_pifu01
+    prefab: {fileID: 2547312578337259720, guid: 00b840f36c52c0045ba3f663700eccd6, type: 3}
+  - key: qinglian_skilla02_end_pifu03
+    prefab: {fileID: 3205266681893818361, guid: c7e8bff5bc462a449a2ce36f285744fe, type: 3}
+  - key: qinglian_skilla02_fire
+    prefab: {fileID: 812566892303855620, guid: fc95b8b588f6c9343b404f956ced3cef, type: 3}
+  - key: qinglian_skilla02_fire_gold
+    prefab: {fileID: 2659123576408095438, guid: c9fd7b5bc55aa104eb569ce077615642, type: 3}
+  - key: qinglian_skilla02_fire_pf02
+    prefab: {fileID: 1770826390255658736, guid: 7465ab5390dc51d46a3b75944284e618, type: 3}
+  - key: qinglian_skilla02_fire_pifu01
+    prefab: {fileID: 7578718427638602254, guid: 49402011152e71b47bf914f733cc7754, type: 3}
+  - key: qinglian_skilla02_fire_pifu03
+    prefab: {fileID: 1708953532784388791, guid: 76b46e5fb2047cf4aa622ad873ead1a7, type: 3}
+  - key: qinglian_skilla02_wepon
+    prefab: {fileID: 1148871817243289182, guid: f45bee3b9115ec74eaea815727332837, type: 3}
+  - key: qinglian_skilla02_wepon_gold
+    prefab: {fileID: 2732628887256320133, guid: 6cc8ba3fd6f59c24d86930b947a6805e, type: 3}
+  - key: qinglian_skilla02_wepon_pf02
+    prefab: {fileID: 2574251941017937026, guid: e69ae2aebed25f648be9373e6fe24b4c, type: 3}
+  - key: qinglian_skilla02_wepon_pifu01
+    prefab: {fileID: 375962125638551678, guid: aec3709def675c14db37ade9e241b34a, type: 3}
+  - key: qinglian_skilla02_wepon_pifu03
+    prefab: {fileID: 591126979332139523, guid: bc0d12d94992f7b4fbe04b5fd125117a, type: 3}
+  - key: qinglian_skilla03_end
+    prefab: {fileID: 3983927715075117846, guid: 846e2428a502d01489ceb01083477ba6, type: 3}
+  - key: qinglian_skilla03_end_gold
+    prefab: {fileID: 2820793642271833028, guid: ed31b4f956d1acc4692038fe900375a8, type: 3}
+  - key: qinglian_skilla03_end_pf02
+    prefab: {fileID: 7900464535806653664, guid: 79fc549ecc7f8af4990bf6b740c0e441, type: 3}
+  - key: qinglian_skilla03_end_pifu01
+    prefab: {fileID: 1832962457084045823, guid: 2c7fc4856cde2f54185a8673e1e7b588, type: 3}
+  - key: qinglian_skilla03_end_pifu03
+    prefab: {fileID: 7520254432712141547, guid: 6dd372bbc3e550d4f9d0aa0d43ba4640, type: 3}
+  - key: qinglian_skilla03_fire
+    prefab: {fileID: 3336513598434257818, guid: 1e5246c806624c24ba85a90cca194eb3, type: 3}
+  - key: qinglian_skilla03_fire01
+    prefab: {fileID: 1388341304676761240, guid: 1f123f05a123fc74ca3a8e5317df284c, type: 3}
+  - key: qinglian_skilla03_fire01_gold
+    prefab: {fileID: 7169950367651631117, guid: d5d8a29f2e54a464b9cd66106de7e4a4, type: 3}
+  - key: qinglian_skilla03_fire01_pf02
+    prefab: {fileID: 5697393377606430611, guid: 089cb490874e1a049a803300fabef479, type: 3}
+  - key: qinglian_skilla03_fire01_pifu01
+    prefab: {fileID: 1146911597950283748, guid: e0637e20230504244bfd1c5e5eec1b45, type: 3}
+  - key: qinglian_skilla03_fire01_pifu03
+    prefab: {fileID: 8795571988994302684, guid: 5b35643d5d9883342a1f91c3f7373668, type: 3}
+  - key: qinglian_skilla03_fire_gold
+    prefab: {fileID: 526645969906261202, guid: 46b253ffb84e4824da65c575299b5988, type: 3}
+  - key: qinglian_skilla03_fire_pf02
+    prefab: {fileID: 737058653442490506, guid: 3b253b9fcfac7b74aa99a9026a219407, type: 3}
+  - key: qinglian_skilla03_fire_pifu01
+    prefab: {fileID: 8561281067090759873, guid: 5e7b0c009a4cda94fb81121b532f3710, type: 3}
+  - key: qinglian_skilla03_fire_pifu03
+    prefab: {fileID: 5993057111905154870, guid: a89f4ab8eedd5ce4fa9269b4228ff6fd, type: 3}
+  - key: qinglian_skilla03_start
+    prefab: {fileID: 5324033520213330389, guid: fc4c163e9ccd71c43a0f45b70bd13147, type: 3}
+  - key: qinglian_skilla03_start_gold
+    prefab: {fileID: 7972935298522093785, guid: 8b7408273fb47724189afa5a99907cf7, type: 3}
+  - key: qinglian_skilla03_start_pf02
+    prefab: {fileID: 5295946887397187747, guid: 4477c030a30a487438d4606f3a5ef90f, type: 3}
+  - key: qinglian_skilla03_start_pifu01
+    prefab: {fileID: 6665727585824647798, guid: f3a0a0373d4e6fa46b7417e0788e1366, type: 3}
+  - key: qinglian_skilla03_start_pifu03
+    prefab: {fileID: 3939903912728620681, guid: 3337cb9965032ce48b65b13ed508d412, type: 3}
+  lowCatalog:
+  - key: qinglian_attack01_fire
+    prefab: {fileID: 6210203326439510297, guid: 05d179e3775d6d84190179c690181628, type: 3}
+  - key: qinglian_attack01_fire_gold
+    prefab: {fileID: 9202146461472594389, guid: 86bf4311bfb7a204d9d927830d1f0515, type: 3}
+  - key: qinglian_attack01_fire_pf02
+    prefab: {fileID: 204990717416224930, guid: 1789898f69b2c224aa29324c12feb6a2, type: 3}
+  - key: qinglian_attack01_fire_pifu01
+    prefab: {fileID: 527468521475260769, guid: ee406cbb2e0526443a8734a7b2f22ce4, type: 3}
+  - key: qinglian_attack01_fire_pifu03
+    prefab: {fileID: 8877943367994436559, guid: cd7bef32d25a4f243a392b8c1b127370, type: 3}
+  - key: qinglian_attack01_hit
+    prefab: {fileID: 1530271861717269467, guid: 95aeda4c9689cfa4086a99909e64d69f, type: 3}
+  - key: qinglian_attack01_hit_gold
+    prefab: {fileID: 8668204288705862344, guid: d3fbd5651c5cb6a4d97867032f40d2ea, type: 3}
+  - key: qinglian_attack01_hit_pf02
+    prefab: {fileID: 3535208915049988618, guid: ec49e5ff4a6607a45aade87337f9aeb6, type: 3}
+  - key: qinglian_attack01_hit_pifu01
+    prefab: {fileID: 4086851682041382328, guid: dad0256c1a8a71f4fa10f8c07d8564cd, type: 3}
+  - key: qinglian_attack01_hit_pifu03
+    prefab: {fileID: 6863251201776115221, guid: 0d7bf63c912bd5e4b902572a03e6741d, type: 3}
+  - key: qinglian_attack02_fire
+    prefab: {fileID: 1382883080541775904, guid: ec57f608e685692448f20523f4d89b53, type: 3}
+  - key: qinglian_attack02_fire_gold
+    prefab: {fileID: 897925072444763967, guid: 1c9cc88fe5bf31c44ab73c6a4b4f0e82, type: 3}
+  - key: qinglian_attack02_fire_pf02
+    prefab: {fileID: 8997081232304846477, guid: 8861b4d94a6db6d459598ab5eb9b63d1, type: 3}
+  - key: qinglian_attack02_fire_pifu01
+    prefab: {fileID: 5503122120727365257, guid: f124df9b4750204419e18c7cdfe613b3, type: 3}
+  - key: qinglian_attack02_fire_pifu03
+    prefab: {fileID: 9038316755758143375, guid: 2cb7a1c55d5e4a2438cf4af2ebcbeca6, type: 3}
+  - key: qinglian_attack03_fire
+    prefab: {fileID: 1929382953514403827, guid: fbd396e2c4a0ed6418baad67dbab1efe, type: 3}
+  - key: qinglian_attack03_fire_gold
+    prefab: {fileID: 5316347389418650722, guid: ac52ba41215bf0a43a422d331ddcfbb9, type: 3}
+  - key: qinglian_attack03_fire_pf02
+    prefab: {fileID: 5033041654785176147, guid: 3b50cb3d7c446374da6678d1654005d7, type: 3}
+  - key: qinglian_attack03_fire_pifu01
+    prefab: {fileID: 818523329148169895, guid: b78e65cd0e8bd9c4483a3103ba1b82dd, type: 3}
+  - key: qinglian_attack03_fire_pifu03
+    prefab: {fileID: 6691395299528362722, guid: f150c39bfe32e0140ab2606e60d9fdf5, type: 3}
+  - key: qinglian_skilla01_end
+    prefab: {fileID: 4419809908469652326, guid: 586e16b8c0ea56e4c94ca15368621906, type: 3}
+  - key: qinglian_skilla01_end_gold
+    prefab: {fileID: 4894376649898457290, guid: 103e95696dc1fe74fb0a1e1a786cd22c, type: 3}
+  - key: qinglian_skilla01_end_pf02
+    prefab: {fileID: 2313787909646242128, guid: dbd1c47b8ccdf9d43a949e2365639c74, type: 3}
+  - key: qinglian_skilla01_end_pifu01
+    prefab: {fileID: 3468703484081975191, guid: 371426bd437aa254990cfbdf55682cae, type: 3}
+  - key: qinglian_skilla01_end_pifu03
+    prefab: {fileID: 1759823377817904327, guid: 36fa664ce1eca104d903c6f91b8fa482, type: 3}
+  - key: qinglian_skilla01_fire
+    prefab: {fileID: 9138494491757985147, guid: 5c9320e1aebd0ba4981aafc7be8dca86, type: 3}
+  - key: qinglian_skilla01_fire_gold
+    prefab: {fileID: 9143803481447367373, guid: 2d4ab74f73e7612478e4c06157f8f62d, type: 3}
+  - key: qinglian_skilla01_fire_pf02
+    prefab: {fileID: 2540278362486065929, guid: a69e6789e555fd641acb690863c8691b, type: 3}
+  - key: qinglian_skilla01_fire_pifu01
+    prefab: {fileID: 8377660720175118144, guid: fef0b7d324e1ce94da0f9f2e7756ceaf, type: 3}
+  - key: qinglian_skilla01_fire_pifu03
+    prefab: {fileID: 4199756511456841267, guid: 9d15e054961a4e64498f8f23664a29b0, type: 3}
+  - key: qinglian_skilla02_end
+    prefab: {fileID: 5403044719952970190, guid: f3ee8e37a2c4a1242934c53e7767550d, type: 3}
+  - key: qinglian_skilla02_end_gold
+    prefab: {fileID: 4383611752893575534, guid: 4729e87adc002f047a61e82e3357613d, type: 3}
+  - key: qinglian_skilla02_end_pf02
+    prefab: {fileID: 3002388560901596584, guid: 4df776e14a1efd3458c96047beb2186c, type: 3}
+  - key: qinglian_skilla02_end_pifu01
+    prefab: {fileID: 8057069451167433739, guid: 1fc79ec6fa3839d46aa15697164e5494, type: 3}
+  - key: qinglian_skilla02_end_pifu03
+    prefab: {fileID: 9130434558039967984, guid: 5b3f806fa6ab8474dbbfa4ad8d5a8b5b, type: 3}
+  - key: qinglian_skilla02_fire
+    prefab: {fileID: 2784269788555388810, guid: d1cd68b8570637844a1133f9d82cace2, type: 3}
+  - key: qinglian_skilla02_fire_gold
+    prefab: {fileID: 4987985216510044975, guid: 0fac8e95c7455714d93bb385e3f07b6e, type: 3}
+  - key: qinglian_skilla02_fire_pf02
+    prefab: {fileID: 4466843005700870228, guid: 2ea002fb2f338c44e8c725fafd70e428, type: 3}
+  - key: qinglian_skilla02_fire_pifu01
+    prefab: {fileID: 3439691609418130701, guid: 2f9da1f50640a6047a20f2cceeb2f54e, type: 3}
+  - key: qinglian_skilla02_fire_pifu03
+    prefab: {fileID: 8487292907717519234, guid: 600684c33675f464792afb9d06e22159, type: 3}
+  - key: qinglian_skilla02_wepon
+    prefab: {fileID: 7604344007766177945, guid: 6f32d500a2b3fce419047d509f3fcdac, type: 3}
+  - key: qinglian_skilla02_wepon_gold
+    prefab: {fileID: 8667542024777612080, guid: 05c47ec04e4d52841a1c963d7ce61264, type: 3}
+  - key: qinglian_skilla02_wepon_pf02
+    prefab: {fileID: 341039477036695333, guid: 6c9e85959d125574e91ade09fda5a9c2, type: 3}
+  - key: qinglian_skilla02_wepon_pifu01
+    prefab: {fileID: 2014578914198483488, guid: d938beebeb9e1c749b24fe054c32855c, type: 3}
+  - key: qinglian_skilla02_wepon_pifu03
+    prefab: {fileID: 6702024628763552157, guid: a04827999f5ff6948b302fc0ffdea57c, type: 3}
+  - key: qinglian_skilla03_end
+    prefab: {fileID: 7496343423828608215, guid: 2365de64d4787d8478f7bbb193b50037, type: 3}
+  - key: qinglian_skilla03_end_gold
+    prefab: {fileID: 3083735532131494273, guid: 76c9908ed66f9714899cadd91820040a, type: 3}
+  - key: qinglian_skilla03_end_pf02
+    prefab: {fileID: 3608730528647393627, guid: 5e73bc55b60101842bf6a815ae90405c, type: 3}
+  - key: qinglian_skilla03_end_pifu01
+    prefab: {fileID: 2632255483912471227, guid: a98fc2cd8b29c0c4ab57fd4c2dcc3e31, type: 3}
+  - key: qinglian_skilla03_end_pifu03
+    prefab: {fileID: 3903392323047368204, guid: 9f8d1564d59cebb47a3cae2a716f0cc9, type: 3}
+  - key: qinglian_skilla03_fire
+    prefab: {fileID: 5503359131458986839, guid: b174d80054a37f44a866df90961e4bba, type: 3}
+  - key: qinglian_skilla03_fire01
+    prefab: {fileID: 180847203964365400, guid: aec38fcf48880154fb61a652e9da7911, type: 3}
+  - key: qinglian_skilla03_fire01_gold
+    prefab: {fileID: 3533845330127457677, guid: ec0ff5dd04055404ba75b7ddf2f04856, type: 3}
+  - key: qinglian_skilla03_fire01_pf02
+    prefab: {fileID: 4851443323617668758, guid: 5cfffce708b2c1844a48876dc9c82202, type: 3}
+  - key: qinglian_skilla03_fire01_pifu01
+    prefab: {fileID: 312036182810098693, guid: 7fa18f88f0dc68747aca67bb56cdf35a, type: 3}
+  - key: qinglian_skilla03_fire01_pifu03
+    prefab: {fileID: 1107445039966929095, guid: a2c9b561187e5c440bbf1e7e7e42dab3, type: 3}
+  - key: qinglian_skilla03_fire_gold
+    prefab: {fileID: 4272253691037811238, guid: 15d5016905d57ec4da0a237255770f40, type: 3}
+  - key: qinglian_skilla03_fire_pf02
+    prefab: {fileID: 573512165476955442, guid: 73f269f5cf7a8c44888d61502098f832, type: 3}
+  - key: qinglian_skilla03_fire_pifu01
+    prefab: {fileID: 3939266139245213230, guid: d3d40909856cd5f42a631cc4e038f80b, type: 3}
+  - key: qinglian_skilla03_fire_pifu03
+    prefab: {fileID: 4976848099997025961, guid: b81a3aa32cfc6b641b2cf5a724ea1a3b, type: 3}
+  - key: qinglian_skilla03_start
+    prefab: {fileID: 7276490979016948061, guid: f9b7b5eafd8bc1b4da9151a848a6590a, type: 3}
+  - key: qinglian_skilla03_start_gold
+    prefab: {fileID: 6397193879793675841, guid: 4836ab4749cfb4f4fa78f8330d0a68bf, type: 3}
+  - key: qinglian_skilla03_start_pf02
+    prefab: {fileID: 8576692475078780793, guid: d7dddffe6289e47449f9bc7daae0e620, type: 3}
+  - key: qinglian_skilla03_start_pifu01
+    prefab: {fileID: 5967512669867640902, guid: 151fa324498a62f42961096511cf5c30, type: 3}
+  - key: qinglian_skilla03_start_pifu03
+    prefab: {fileID: 9176427031512062363, guid: 785584b6f4763c546a570509e1783cef, type: 3}
+  modelPrefabs:
+  - {fileID: 8715309143007783132, guid: 965d51b1fa1b4ff4ca779d51f248e341, type: 3}
+  - {fileID: 766802111022838048, guid: 069374d29d4ed904da2714ef211a5b9f, type: 3}
+  - {fileID: 520285109844994821, guid: d5f665c74b8b9d94586d38a2f45ab7c0, type: 3}
+  - {fileID: 8696016944085319055, guid: b2e7976eb3797fe4e9b01416c84349ce, type: 3}
+  audioSource: {fileID: 469189459}
+  soundAttack: {fileID: 8300000, guid: 7913f82ac523af943b5211a474f33070, type: 3}
+  soundA: {fileID: 8300000, guid: af7dee9c4cf6ac4498cdc886ee869d17, type: 3}
+  soundB: {fileID: 8300000, guid: eebbcfd22445510449e20b84159cfa44, type: 3}
+  soundC: {fileID: 8300000, guid: af4ba1c73cbf9c1479cebd4e544d2583, type: 3}
+  voice: {fileID: 8300000, guid: e49fe19974c2d1c4d85ca413c0874e5d, type: 3}
+  altVoice: {fileID: 8300000, guid: 529222c6e86280d4db66666f8a689dc1, type: 3}
+  castFrom: {fileID: 233941133}
+  target: {fileID: 1112846179}
+  attackerPreview: {fileID: 2063439679}
+  attackerAnimation: {fileID: 389579651}
+  initialPreviewModel: {fileID: 389579649}
+  hitHeight: 1.15
+  skin: 0
+  quality: 0
+  showDemoHit: 0
+--- !u!4 &469189461
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469189458}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 233941133}
+  - {fileID: 1112846179}
+  - {fileID: 750622644}
+  - {fileID: 2063439679}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &750622643
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 750622644}
+  - component: {fileID: 750622646}
+  - component: {fileID: 750622645}
+  m_Layer: 0
+  m_Name: Preview Ground
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &750622644
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750622643}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.045, z: 0}
+  m_LocalScale: {x: 5, y: 1, z: 5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 469189461}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &750622645
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750622643}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: d757c7bc325be014fa6e4680752d4cd4, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &750622646
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750622643}
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &864701486
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 864701488}
+  - component: {fileID: 864701487}
+  m_Layer: 0
+  m_Name: Fill Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &864701487
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864701486}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 1
+  m_Shape: 0
+  m_Color: {r: 0.75, g: 0.83, b: 1, a: 1}
+  m_Intensity: 0.38
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+--- !u!4 &864701488
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864701486}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.09877961, y: 0.8974151, z: -0.25732967, w: 0.34448543}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1021353525
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1021353527}
+  - component: {fileID: 1021353526}
+  m_Layer: 0
+  m_Name: Key Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &1021353526
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021353525}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 1
+  m_Shape: 0
+  m_Color: {r: 1, g: 0.95, b: 0.88, a: 1}
+  m_Intensity: 1
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+--- !u!4 &1021353527
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021353525}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.38457704, y: -0.2974213, z: 0.1324205, w: 0.86377424}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1112846178
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1112846179}
+  m_Layer: 0
+  m_Name: Target / Ground Anchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1112846179
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112846178}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 469189461}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1216408897
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1216408900}
+  - component: {fileID: 1216408899}
+  - component: {fileID: 1216408898}
+  m_Layer: 0
+  m_Name: Preview Camera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!81 &1216408898
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216408897}
+  m_Enabled: 1
+--- !u!20 &1216408899
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216408897}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.085, g: 0.1, b: 0.13, a: 1}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.05
+  far clip plane: 150
+  field of view: 60
+  orthographic: 1
+  orthographic size: 5.7
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &1216408900
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216408897}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.23586933, y: -0.26759276, z: 0.06773968, w: 0.93175703}
+  m_LocalPosition: {x: 7.4, y: 8.5, z: -12.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2063439678
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2063439679}
+  m_Layer: 0
+  m_Name: Attacker Preview
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2063439679
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063439678}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.25, y: 0, z: -1.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 389579650}
+  m_Father: {fileID: 469189461}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 469189461}
+  - {fileID: 1216408900}
+  - {fileID: 1021353527}
+  - {fileID: 864701488}

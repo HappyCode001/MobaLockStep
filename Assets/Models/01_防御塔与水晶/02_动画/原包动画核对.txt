@@ -1,0 +1,46 @@
+﻿char_logical_rig 动画核对（Unity 2022.3 实测，脚本 Assets/Editor/QMCSAnimAudit2.cs）
+============================================================
+
+一、Animation 组件只有一个，挂在子节点 jidi_HD_death01 上（不在 rig 根、也不在 jidi_HD_pre 上）
+二、该组件的 5 个片段，按它所在节点的相对路径解析 binding，结果：
+  A2_COMP char_logical_rig(Clone)/jidi_HD_death01 clips=5
+  A2_CLIP Take 001 len=3.00 curves=60 resolvedFromComp=0 targets= eg=
+  A2_CLIP attack01 len=0.57 curves=30 resolvedFromComp=4 targets=lod0 eg=lod0:m_LocalRotation.x|lod0:m_LocalRotation.y|lod0:m_LocalRotation.z|lod0:m_LocalRotation.w
+  A2_CLIP death01 len=2.17 curves=50 resolvedFromComp=4 targets=lod0 eg=lod0:m_LocalRotation.x|lod0:m_LocalRotation.y|lod0:m_LocalRotation.z|lod0:m_LocalRotation.w
+  A2_CLIP idle01 len=3.33 curves=21 resolvedFromComp=0 targets= eg=
+  A2_CLIP spill04 len=1.67 curves=58 resolvedFromComp=4 targets=lod0 eg=lod0:m_LocalRotation.x|lod0:m_LocalRotation.y|lod0:m_LocalRotation.z|lod0:m_LocalRotation.w
+
+三、各节点情况（有没有骨骼 / 有没有 Animation 组件）
+  A2_NODE char_logical_rig(Clone)/jidi_HD_pre active=False children=10 skinned=1 bones=5 boneNames=Dummy001/Bone003/Bone005/Bone007/Bone001 anims=0
+  A2_NODE char_logical_rig(Clone)/jidi_HD_death01 active=True children=3 skinned=1 bones=1 boneNames=Dummy001 anims=1
+  A2_NODE char_logical_rig(Clone)/fangyuta_HD_pre active=False children=7 skinned=1 bones=2 boneNames=Bone001/rot anims=0
+  A2_NODE char_logical_rig(Clone)/fangyuta_HD_death01 active=False children=3 skinned=0 bones=0 boneNames= anims=0
+  A2_NODE char_logical_rig(Clone)/jidi_HD_red_pre active=False children=10 skinned=1 bones=5 boneNames=Dummy001/Bone003/Bone005/Bone007/Bone001 anims=0
+  A2_NODE char_logical_rig(Clone)/fangyuta_HD_red_pre active=False children=7 skinned=1 bones=2 boneNames=Bone001/rot anims=0
+
+四、结论
+  - 塔（fangyuta_HD_pre / _red_pre）带骨骼 2 根，水晶（jidi_HD_pre / _red_pre）带骨骼 5 根，但没有 Animation 组件、
+    也没有任何片段的 binding 指向这两支子树（resolvedFromComp=0 或只解析到 lod0 的 4 条旋转曲线）。
+  - 也就是说：原包导出的是「模型 + 骨骼」，没有配套动画片段。
+  - 16 个 .anim 里没有任何一条曲线路径含 jidi_HD_pre / fangyuta_HD_pre（见第五节的检索）。
+
+五、检索：全部 16 个 .anim 的轨道路径里，涉及塔 / 水晶的只有低模节点
+  Take_001.anim   -> root/B_cpt02_fangyuta001_base
+  Take_001_2.anim -> root/B_cpt02_fangyuta001_base
+  idle01_1.anim   -> cpt02_jidi
+  （其余 13 个片段：无）
+
+六、复现方法
+  打开 06_Unity工程，菜单 QMCS/Props → Audit Animations (v2)，控制台会打印同样的结果。
+
+七、补充：原包没有动画，但有「摧毁后」的模型
+  jidi_HD_death01      -> 10,241 顶点 / 5,835 面 / 4.96 x 4.30 x 5.59（材质 jidi_HD_d）   ← 蓝方水晶废墟
+  jidi_HD_death01_red  -> 同上（材质 jidi_HD_d_red）                                  ← 红方水晶废墟
+  jidi_new_death01(_r) -> 4,736 顶点 / 3,405 面（材质 jidi_new / jidi_new_r）          ← 新版基地废墟
+  jidi_death01(_r)     -> 2,991 顶点 / 2,345 面（材质 cpt02_jidi）                     ← 低模基地废墟
+  fangyuta_HD_death01(_red) / fangyuta_death01(_r) -> 空节点，没有网格                  ← 塔没有废墟模型
+  jidi_die01_pre / fangyuta_die01_pre 等 -> 低模的 die 节点，带网格，属于低模那套
+
+  所以：原作水晶「被打爆」= 播放特效流程（BlueJiDiDie01/02.xml 等）+ 把模型换成上面的废墟模型，
+  塔被打爆只有特效流程（TowerDie01.xml），没有废墟模型。
+  本包里已经把那两个废墟模型烘焙成 Crystal_Blue_Destroyed / Crystal_Red_Destroyed（prefab + FBX + OBJ）。

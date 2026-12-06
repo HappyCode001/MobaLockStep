@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root>
+  <FlowInfo>
+    <CurrentFreeID val="10" />
+  </FlowInfo>
+  <Nodes>
+    <StartNode posx="-3.33333333333331" posy="73.3333333333334" ID="0" size="120,43.6733333333333" class="">
+      <var name="noStartState" desc="不进入SkillStart状态" type="System.Boolean" val="False" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </StartNode>
+    <HurtNode posx="596.166666666667" posy="87.8333333333333" ID="4" size="130.256666666667,61.51" class="">
+      <var name="behitName" desc="被伤害者" type="System.String" val="Target" />
+      <var name="centerName" desc="中心位置" type="System.String" val="" />
+      <var name="phase" desc="伤害阶段" type="System.Int32" val="0" />
+      <var name="graphicObjPath" desc="渲染物体路径" type="System.String" val="Prefab/DLDEffect/hit01" preload_count="0" />
+      <var name="timeLen" desc="时长(万单位)" type="System.Int32" val="5000" />
+      <var name="mWaitTimeEffect" desc="特效延迟时间" type="System.Int32" val="0" />
+      <var name="delayHurt" desc="伤害延迟时间" type="System.Int32" val="0" />
+      <var name="graphicObjParent" desc="父对象(渲)" type="System.String" val="" />
+      <var name="graphicObjVirtualParent" desc="虚拟父对象(渲)" type="System.String" val="Target" />
+      <var name="bindPointName" desc="绑点(渲)" type="System.String" val="e_spine" />
+      <var name="bindPosOffsetx" desc="偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsety" desc="偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetz" desc="偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetx" desc="旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsety" desc="旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetz" desc="旋转z(渲)" type="System.Single" val="0" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+      <out name="OutOnStart" desc="OnStart输出" />
+    </HurtNode>
+    <NormalAttack posx="177.5" posy="70" ID="5" size="130.256666666667,97.1833333333333" class="">
+      <var name="bDynamicQianyao" desc="前摇动态控制时间" type="System.Boolean" val="False" />
+      <var name="mWaitTimeQianYao" desc="前摇时间(万单位)" type="System.Int32" val="50" />
+      <var name="mWaitTimeFinish" desc="结束时间" type="System.Int32" val="20000" />
+      <var name="mWaitTimeDamage" desc="触发伤害时间" type="System.Int32" val="50" />
+      <var name="mEffectPath" desc="特效路径" type="System.String" val="" preload_count="0" />
+      <var name="mWaitTimeEffect" desc="特效延迟时间" type="System.Int32" val="0" />
+      <var name="mEffectMustShow" desc="特效必现" type="System.Boolean" val="False" />
+      <var name="mAnimateName" desc="动画名称" type="System.String" val="" />
+      <var name="mCrossFade" desc="动画CrossFade时间(秒)" type="System.Single" val="0" />
+      <var name="mFadeOutCrossFade" desc="动画FadeOut CrossFade时间(秒)" type="System.Single" val="0" />
+      <var name="rotBehit" desc="特效朝向受击者" type="System.Boolean" val="False" />
+      <var name="mbSpeedEffect" desc="调整特效速度" type="System.Boolean" val="False" />
+      <var name="graphicObjParent" desc="父对象(渲)" type="System.String" val="" />
+      <var name="graphicObjVirtualParent" desc="虚拟父对象(渲)" type="System.String" val="Attacker" />
+      <var name="bindPointName" desc="绑点(渲)" type="System.String" val="e_fire_l" />
+      <var name="bindPosOffsetx" desc="偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsety" desc="偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetz" desc="偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetx" desc="旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsety" desc="旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetz" desc="旋转z(渲)" type="System.Single" val="0" />
+      <in name="mInput" desc="进入" />
+      <out name="mOnStartOut" desc="OnStart出口" />
+      <out name="mQiaoYaoOut" desc="前摇出口" />
+      <out name="mDamageOut" desc="伤害出口" />
+      <out name="mFinishOut" desc="结束出口" />
+    </NormalAttack>
+    <SpeedEffect posx="396.25" posy="81.25" ID="6" size="130.256666666667,79.3466666666667" class="">
+      <var name="finishTime" desc="最迟到达时间(万)" type="System.Int32" val="20000" />
+      <var name="mEffectPath" desc="特效路径" type="System.String" val="Prefab/DLDEffect/Tower_fly01" preload_count="0" />
+      <var name="deltaDist" desc="提前距离(万)" type="System.Int32" val="0" />
+      <var name="movingSpeed" desc="速度(万)" type="System.Int32" val="200000" />
+      <var name="accSpeed" desc="加速度(万)" type="System.Int32" val="2000" />
+      <var name="accSpeedDelay" desc="加速度延迟(万)" type="System.Int32" val="0" />
+      <var name="graphicObjParentTo" desc="to父对象(渲)" type="System.String" val="" />
+      <var name="graphicObjVirtualParentTo" desc="to虚拟父对象(渲)" type="System.String" val="Target" />
+      <var name="bindPointNameTo" desc="to绑点(渲)" type="System.String" val="e_spine" />
+      <var name="bindPosOffsetTox" desc="to偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetToy" desc="to偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetToz" desc="to偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetTox" desc="to旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetToy" desc="to旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetToz" desc="to旋转z(渲)" type="System.Single" val="0" />
+      <var name="graphicObjParent" desc="父对象(渲)" type="System.String" val="" />
+      <var name="graphicObjVirtualParent" desc="虚拟父对象(渲)" type="System.String" val="Attacker" />
+      <var name="bindPointName" desc="绑点(渲)" type="System.String" val="e_fire_r" />
+      <var name="bindPosOffsetx" desc="偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsety" desc="偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetz" desc="偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetx" desc="旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsety" desc="旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetz" desc="旋转z(渲)" type="System.Single" val="0" />
+      <in name="input" desc="进入" />
+      <out name="onStart" desc="OnStart出口" />
+      <out name="logicReach" desc="到达" />
+      <out name="GraphicEnd" desc="到达(渲)" />
+    </SpeedEffect>
+    <SoundNode posx="172" posy="243.333333333333" ID="7" size="120,43.6733333333333" class="">
+      <var name="AudioPath" desc="音效路径" type="System.String" val="event:/General/Tower_attack" />
+      <var name="PlayTime" desc="播放时长(万单位)" type="System.Int32" val="10000" />
+      <var name="DelayTime" desc="延时时长(万单位)" type="System.Int32" val="0" />
+      <var name="Volumn" desc="音量" type="System.Single" val="1" />
+      <var name="loop" desc="是否循环" type="System.Boolean" val="False" />
+      <var name="stopWhenTimeOver" desc="时间到停止" type="System.Boolean" val="False" />
+      <var name="BindObject" desc="绑定物体" type="System.String" val="Attacker" />
+      <var name="bFlowBind" desc="跟随绑定物体" type="System.Boolean" val="False" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </SoundNode>
+    <SoundNode posx="590.666666666667" posy="256.666666666667" ID="8" size="120,43.6733333333333" class="">
+      <var name="AudioPath" desc="音效路径" type="System.String" val="event:/Hit/Tower_hit" />
+      <var name="PlayTime" desc="播放时长(万单位)" type="System.Int32" val="10000" />
+      <var name="DelayTime" desc="延时时长(万单位)" type="System.Int32" val="0" />
+      <var name="Volumn" desc="音量" type="System.Single" val="1" />
+      <var name="loop" desc="是否循环" type="System.Boolean" val="False" />
+      <var name="stopWhenTimeOver" desc="时间到停止" type="System.Boolean" val="False" />
+      <var name="BindObject" desc="绑定物体" type="System.String" val="Target" />
+      <var name="bFlowBind" desc="跟随绑定物体" type="System.Boolean" val="False" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </SoundNode>
+    <ShakeCamera posx="778" posy="134" ID="9" size="130.256666666667,43.6733333333333" class="">
+      <var name="amplitude" desc="振幅" type="System.Single" val="0" />
+      <in name="input" desc="进入" />
+      <out name="onStart" desc="OnStart出口" />
+    </ShakeCamera>
+  </Nodes>
+  <Connections>
+    <conn>
+      <src node_id="0" name="output" />
+      <dst node_id="5" name="mInput" />
+    </conn>
+    <conn>
+      <src node_id="5" name="mQiaoYaoOut" />
+      <dst node_id="6" name="input" />
+    </conn>
+    <conn>
+      <src node_id="6" name="logicReach" />
+      <dst node_id="4" name="input" />
+    </conn>
+    <conn>
+      <src node_id="0" name="output" />
+      <dst node_id="7" name="input" />
+    </conn>
+    <conn>
+      <src node_id="6" name="logicReach" />
+      <dst node_id="8" name="input" />
+    </conn>
+    <conn>
+      <src node_id="4" name="OutOnStart" />
+      <dst node_id="9" name="input" />
+    </conn>
+  </Connections>
+  <TempVar>
+    <var name="Attacker" />
+    <var name="Target" />
+  </TempVar>
+  <TemplateVar />
+</Root>

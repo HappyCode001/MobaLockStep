@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root>
+  <FlowInfo>
+    <CurrentFreeID val="16" />
+  </FlowInfo>
+  <Nodes>
+    <StartNode posx="45.7272727272727" posy="377.636363636364" ID="0" size="120,43.6733333333333" class="">
+      <var name="noStartState" desc="不进入SkillStart状态" type="System.Boolean" val="False" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </StartNode>
+    <EffectOnActorNode posx="557" posy="105.75" ID="2" size="130.256666666667,79.3466666666667" class="">
+      <var name="mActorVar" desc="响应消息Actor名" type="System.String" val="" />
+      <var name="mEffectPath" desc="特效路径" type="System.String" val="Prefab/DLDEffect/BlueJiDiDie01" preload_count="0" />
+      <var name="mEffectTime" desc="特效持续时间(万单位)" type="System.Int32" val="30000" />
+      <var name="mFinishEffectOnDie" desc="死亡关闭" type="System.Boolean" val="False" />
+      <var name="mRecycleVar" desc="回收条件变量(非0回收)" type="System.String" val="" />
+      <var name="mFinishMessage" desc="结束消息响应" type="System.String" val="" />
+      <var name="effAtGround" desc="特效贴地面" type="System.Boolean" val="False" />
+      <var name="mbSpeedEffect" desc="调整特效速度" type="System.Boolean" val="False" />
+      <var name="OnlyPlayForFriend" desc="特效只播放给友方" type="System.Boolean" val="False" />
+      <var name="mEffectDirVar" desc="特效朝向(可不填)" type="System.String" val="" />
+      <var name="mustShow" desc="特效必现" type="System.Boolean" val="False" />
+      <var name="bRefVar" desc="参考变量开关" type="System.Boolean" val="False" />
+      <var name="mRefVarName" desc="参考变量名" type="System.String" val="" />
+      <var name="mRefVarValue" desc="参考变量隐藏特效数值" type="System.Int32" val="0" />
+      <var name="mScaleX" desc="缩放比例x" type="System.Int32" val="0" />
+      <var name="mScaleY" desc="缩放比例y" type="System.Int32" val="0" />
+      <var name="mScaleZ" desc="缩放比例z" type="System.Int32" val="0" />
+      <var name="graphicObjParent" desc="父对象(渲)" type="System.String" val="" />
+      <var name="graphicObjVirtualParent" desc="虚拟父对象(渲)" type="System.String" val="Attacker" />
+      <var name="bindPointName" desc="绑点(渲)" type="System.String" val="" />
+      <var name="bindPosOffsetx" desc="偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsety" desc="偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetz" desc="偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetx" desc="旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsety" desc="旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetz" desc="旋转z(渲)" type="System.Single" val="0" />
+      <in name="mInput" desc="入口" />
+      <out name="mOutput" desc="出口" />
+      <out name="mStartOutput" desc="OnStart出口" />
+      <out name="mDieOutput" desc="OnDie出口" />
+    </EffectOnActorNode>
+    <SoundNode posx="498.277777777778" posy="562.222222222222" ID="5" size="120,43.6733333333333" class="">
+      <var name="AudioPath" desc="音效路径" type="System.String" val="event:/General/Tower_destroy" />
+      <var name="PlayTime" desc="播放时长(万单位)" type="System.Int32" val="0" />
+      <var name="DelayTime" desc="延时时长(万单位)" type="System.Int32" val="0" />
+      <var name="Volumn" desc="音量" type="System.Single" val="0" />
+      <var name="loop" desc="是否循环" type="System.Boolean" val="False" />
+      <var name="stopWhenTimeOver" desc="时间到停止" type="System.Boolean" val="False" />
+      <var name="BindObject" desc="绑定物体" type="System.String" val="" />
+      <var name="bFlowBind" desc="跟随绑定物体" type="System.Boolean" val="False" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </SoundNode>
+    <EffectOnActorNode posx="247.5" posy="381.25" ID="6" size="130.256666666667,79.3466666666667" class="">
+      <var name="mActorVar" desc="响应消息Actor名" type="System.String" val="" />
+      <var name="mEffectPath" desc="特效路径" type="System.String" val="Prefab/Character/logical/Jidi/jidi_pre" preload_count="0" />
+      <var name="mEffectTime" desc="特效持续时间(万单位)" type="System.Int32" val="30000" />
+      <var name="mFinishEffectOnDie" desc="死亡关闭" type="System.Boolean" val="False" />
+      <var name="mRecycleVar" desc="回收条件变量(非0回收)" type="System.String" val="" />
+      <var name="mFinishMessage" desc="结束消息响应" type="System.String" val="" />
+      <var name="effAtGround" desc="特效贴地面" type="System.Boolean" val="False" />
+      <var name="mbSpeedEffect" desc="调整特效速度" type="System.Boolean" val="False" />
+      <var name="OnlyPlayForFriend" desc="特效只播放给友方" type="System.Boolean" val="False" />
+      <var name="mEffectDirVar" desc="特效朝向(可不填)" type="System.String" val="" />
+      <var name="mustShow" desc="特效必现" type="System.Boolean" val="False" />
+      <var name="bRefVar" desc="参考变量开关" type="System.Boolean" val="False" />
+      <var name="mRefVarName" desc="参考变量名" type="System.String" val="" />
+      <var name="mRefVarValue" desc="参考变量隐藏特效数值" type="System.Int32" val="0" />
+      <var name="mScaleX" desc="缩放比例x" type="System.Int32" val="0" />
+      <var name="mScaleY" desc="缩放比例y" type="System.Int32" val="0" />
+      <var name="mScaleZ" desc="缩放比例z" type="System.Int32" val="0" />
+      <var name="graphicObjParent" desc="父对象(渲)" type="System.String" val="Attacker" />
+      <var name="graphicObjVirtualParent" desc="虚拟父对象(渲)" type="System.String" val="" />
+      <var name="bindPointName" desc="绑点(渲)" type="System.String" val="" />
+      <var name="bindPosOffsetx" desc="偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsety" desc="偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetz" desc="偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetx" desc="旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsety" desc="旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetz" desc="旋转z(渲)" type="System.Single" val="0" />
+      <in name="mInput" desc="入口" />
+      <out name="mOutput" desc="出口" />
+      <out name="mStartOutput" desc="OnStart出口" />
+      <out name="mDieOutput" desc="OnDie出口" />
+    </EffectOnActorNode>
+    <DelayNode posx="252" posy="197.25" ID="7" size="120,43.6733333333333" class="">
+      <var name="timeDelay" desc="时间(万单位)" type="System.Int32" val="29000" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </DelayNode>
+    <EffectOnActorNode posx="200" posy="551.25" ID="8" size="130.256666666667,79.3466666666667" class="">
+      <var name="mActorVar" desc="响应消息Actor名" type="System.String" val="" />
+      <var name="mEffectPath" desc="特效路径" type="System.String" val="Prefab/DLDEffect/BlueJiDiDie00" preload_count="0" />
+      <var name="mEffectTime" desc="特效持续时间(万单位)" type="System.Int32" val="30000" />
+      <var name="mFinishEffectOnDie" desc="死亡关闭" type="System.Boolean" val="False" />
+      <var name="mRecycleVar" desc="回收条件变量(非0回收)" type="System.String" val="" />
+      <var name="mFinishMessage" desc="结束消息响应" type="System.String" val="" />
+      <var name="effAtGround" desc="特效贴地面" type="System.Boolean" val="False" />
+      <var name="mbSpeedEffect" desc="调整特效速度" type="System.Boolean" val="False" />
+      <var name="OnlyPlayForFriend" desc="特效只播放给友方" type="System.Boolean" val="False" />
+      <var name="mEffectDirVar" desc="特效朝向(可不填)" type="System.String" val="" />
+      <var name="mustShow" desc="特效必现" type="System.Boolean" val="False" />
+      <var name="bRefVar" desc="参考变量开关" type="System.Boolean" val="False" />
+      <var name="mRefVarName" desc="参考变量名" type="System.String" val="" />
+      <var name="mRefVarValue" desc="参考变量隐藏特效数值" type="System.Int32" val="0" />
+      <var name="mScaleX" desc="缩放比例x" type="System.Int32" val="0" />
+      <var name="mScaleY" desc="缩放比例y" type="System.Int32" val="0" />
+      <var name="mScaleZ" desc="缩放比例z" type="System.Int32" val="0" />
+      <var name="graphicObjParent" desc="父对象(渲)" type="System.String" val="" />
+      <var name="graphicObjVirtualParent" desc="虚拟父对象(渲)" type="System.String" val="Attacker" />
+      <var name="bindPointName" desc="绑点(渲)" type="System.String" val="" />
+      <var name="bindPosOffsetx" desc="偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsety" desc="偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetz" desc="偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetx" desc="旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsety" desc="旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetz" desc="旋转z(渲)" type="System.Single" val="0" />
+      <in name="mInput" desc="入口" />
+      <out name="mOutput" desc="出口" />
+      <out name="mStartOutput" desc="OnStart出口" />
+      <out name="mDieOutput" desc="OnDie出口" />
+    </EffectOnActorNode>
+    <SoundNode posx="167" posy="71" ID="10" size="120,43.6733333333333" class="">
+      <var name="AudioPath" desc="音效路径" type="System.String" val="event:/General/jidi_fx" />
+      <var name="PlayTime" desc="播放时长(万单位)" type="System.Int32" val="60000" />
+      <var name="DelayTime" desc="延时时长(万单位)" type="System.Int32" val="0" />
+      <var name="Volumn" desc="音量" type="System.Single" val="0" />
+      <var name="loop" desc="是否循环" type="System.Boolean" val="False" />
+      <var name="stopWhenTimeOver" desc="时间到停止" type="System.Boolean" val="False" />
+      <var name="BindObject" desc="绑定物体" type="System.String" val="" />
+      <var name="bFlowBind" desc="跟随绑定物体" type="System.Boolean" val="False" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </SoundNode>
+    <EffectOnActorAndRetain posx="721" posy="403" ID="11" size="165.65,79.3466666666667" class="">
+      <var name="mActorVar" desc="响应消息Actor名" type="System.String" val="" />
+      <var name="mEffectPath" desc="特效路径" type="System.String" val="Prefab/Character/logical/Jidi/jidi_death01" preload_count="0" />
+      <var name="mEffectTime" desc="特效持续时间(万单位)" type="System.Int32" val="80000" />
+      <var name="mFinishEffectOnDie" desc="死亡关闭" type="System.Boolean" val="False" />
+      <var name="mRecycleVar" desc="回收条件变量(非0回收)" type="System.String" val="" />
+      <var name="mFinishMessage" desc="结束消息响应" type="System.String" val="" />
+      <var name="effAtGround" desc="特效贴地面" type="System.Boolean" val="False" />
+      <var name="mbSpeedEffect" desc="调整特效速度" type="System.Boolean" val="False" />
+      <var name="OnlyPlayForFriend" desc="特效只播放给友方" type="System.Boolean" val="False" />
+      <var name="mEffectDirVar" desc="特效朝向(可不填)" type="System.String" val="" />
+      <var name="mustShow" desc="特效必现" type="System.Boolean" val="True" />
+      <var name="bRefVar" desc="参考变量开关" type="System.Boolean" val="False" />
+      <var name="mRefVarName" desc="参考变量名" type="System.String" val="" />
+      <var name="mRefVarValue" desc="参考变量隐藏特效数值" type="System.Int32" val="0" />
+      <var name="mScaleX" desc="缩放比例x" type="System.Int32" val="0" />
+      <var name="mScaleY" desc="缩放比例y" type="System.Int32" val="0" />
+      <var name="mScaleZ" desc="缩放比例z" type="System.Int32" val="0" />
+      <var name="graphicObjParent" desc="父对象(渲)" type="System.String" val="Attacker" />
+      <var name="graphicObjVirtualParent" desc="虚拟父对象(渲)" type="System.String" val="" />
+      <var name="bindPointName" desc="绑点(渲)" type="System.String" val="" />
+      <var name="bindPosOffsetx" desc="偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsety" desc="偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetz" desc="偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetx" desc="旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsety" desc="旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetz" desc="旋转z(渲)" type="System.Single" val="0" />
+      <in name="mInput" desc="入口" />
+      <out name="mOutput" desc="出口" />
+      <out name="mStartOutput" desc="OnStart出口" />
+      <out name="mDieOutput" desc="OnDie出口" />
+    </EffectOnActorAndRetain>
+    <EffectOnActorNode posx="562" posy="198" ID="13" size="130.256666666667,79.3466666666667" class="">
+      <var name="mActorVar" desc="响应消息Actor名" type="System.String" val="" />
+      <var name="mEffectPath" desc="特效路径" type="System.String" val="Prefab/DLDEffect/RedJiDiDie02" preload_count="0" />
+      <var name="mEffectTime" desc="特效持续时间(万单位)" type="System.Int32" val="60000" />
+      <var name="mFinishEffectOnDie" desc="死亡关闭" type="System.Boolean" val="False" />
+      <var name="mRecycleVar" desc="回收条件变量(非0回收)" type="System.String" val="" />
+      <var name="mFinishMessage" desc="结束消息响应" type="System.String" val="" />
+      <var name="effAtGround" desc="特效贴地面" type="System.Boolean" val="False" />
+      <var name="mbSpeedEffect" desc="调整特效速度" type="System.Boolean" val="False" />
+      <var name="OnlyPlayForFriend" desc="特效只播放给友方" type="System.Boolean" val="False" />
+      <var name="mEffectDirVar" desc="特效朝向(可不填)" type="System.String" val="" />
+      <var name="mustShow" desc="特效必现" type="System.Boolean" val="False" />
+      <var name="bRefVar" desc="参考变量开关" type="System.Boolean" val="False" />
+      <var name="mRefVarName" desc="参考变量名" type="System.String" val="" />
+      <var name="mRefVarValue" desc="参考变量隐藏特效数值" type="System.Int32" val="0" />
+      <var name="mScaleX" desc="缩放比例x" type="System.Int32" val="0" />
+      <var name="mScaleY" desc="缩放比例y" type="System.Int32" val="0" />
+      <var name="mScaleZ" desc="缩放比例z" type="System.Int32" val="0" />
+      <var name="graphicObjParent" desc="父对象(渲)" type="System.String" val="" />
+      <var name="graphicObjVirtualParent" desc="虚拟父对象(渲)" type="System.String" val="Attacker" />
+      <var name="bindPointName" desc="绑点(渲)" type="System.String" val="" />
+      <var name="bindPosOffsetx" desc="偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsety" desc="偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetz" desc="偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetx" desc="旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsety" desc="旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetz" desc="旋转z(渲)" type="System.Single" val="0" />
+      <in name="mInput" desc="入口" />
+      <out name="mOutput" desc="出口" />
+      <out name="mStartOutput" desc="OnStart出口" />
+      <out name="mDieOutput" desc="OnDie出口" />
+    </EffectOnActorNode>
+    <EffectOnActorNode posx="506" posy="308" ID="14" size="130.256666666667,79.3466666666667" class="">
+      <var name="mActorVar" desc="响应消息Actor名" type="System.String" val="" />
+      <var name="mEffectPath" desc="特效路径" type="System.String" val="Prefab/Character/logical/Jidi/jidi_die01_pre" preload_count="0" />
+      <var name="mEffectTime" desc="特效持续时间(万单位)" type="System.Int32" val="30000" />
+      <var name="mFinishEffectOnDie" desc="死亡关闭" type="System.Boolean" val="False" />
+      <var name="mRecycleVar" desc="回收条件变量(非0回收)" type="System.String" val="" />
+      <var name="mFinishMessage" desc="结束消息响应" type="System.String" val="" />
+      <var name="effAtGround" desc="特效贴地面" type="System.Boolean" val="False" />
+      <var name="mbSpeedEffect" desc="调整特效速度" type="System.Boolean" val="False" />
+      <var name="OnlyPlayForFriend" desc="特效只播放给友方" type="System.Boolean" val="False" />
+      <var name="mEffectDirVar" desc="特效朝向(可不填)" type="System.String" val="" />
+      <var name="mustShow" desc="特效必现" type="System.Boolean" val="False" />
+      <var name="bRefVar" desc="参考变量开关" type="System.Boolean" val="False" />
+      <var name="mRefVarName" desc="参考变量名" type="System.String" val="" />
+      <var name="mRefVarValue" desc="参考变量隐藏特效数值" type="System.Int32" val="0" />
+      <var name="mScaleX" desc="缩放比例x" type="System.Int32" val="0" />
+      <var name="mScaleY" desc="缩放比例y" type="System.Int32" val="0" />
+      <var name="mScaleZ" desc="缩放比例z" type="System.Int32" val="0" />
+      <var name="graphicObjParent" desc="父对象(渲)" type="System.String" val="Attacker" />
+      <var name="graphicObjVirtualParent" desc="虚拟父对象(渲)" type="System.String" val="" />
+      <var name="bindPointName" desc="绑点(渲)" type="System.String" val="" />
+      <var name="bindPosOffsetx" desc="偏移x(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsety" desc="偏移y(渲)" type="System.Single" val="0" />
+      <var name="bindPosOffsetz" desc="偏移z(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetx" desc="旋转x(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsety" desc="旋转y(渲)" type="System.Single" val="0" />
+      <var name="bindRotOffsetz" desc="旋转z(渲)" type="System.Single" val="0" />
+      <in name="mInput" desc="入口" />
+      <out name="mOutput" desc="出口" />
+      <out name="mStartOutput" desc="OnStart出口" />
+      <out name="mDieOutput" desc="OnDie出口" />
+    </EffectOnActorNode>
+    <DelayNode posx="502" posy="446" ID="15" size="120,43.6733333333333" class="">
+      <var name="timeDelay" desc="时间(万单位)" type="System.Int32" val="29000" />
+      <in name="input" desc="进入" />
+      <out name="output" desc="输出" />
+    </DelayNode>
+  </Nodes>
+  <Connections>
+    <conn>
+      <src node_id="0" name="output" />
+      <dst node_id="6" name="mInput" />
+    </conn>
+    <conn>
+      <src node_id="0" name="output" />
+      <dst node_id="7" name="input" />
+    </conn>
+    <conn>
+      <src node_id="7" name="output" />
+      <dst node_id="2" name="mInput" />
+    </conn>
+    <conn>
+      <src node_id="7" name="output" />
+      <dst node_id="5" name="input" />
+    </conn>
+    <conn>
+      <src node_id="0" name="output" />
+      <dst node_id="8" name="mInput" />
+    </conn>
+    <conn>
+      <src node_id="0" name="output" />
+      <dst node_id="10" name="input" />
+    </conn>
+    <conn>
+      <src node_id="7" name="output" />
+      <dst node_id="13" name="mInput" />
+    </conn>
+    <conn>
+      <src node_id="7" name="output" />
+      <dst node_id="14" name="mInput" />
+    </conn>
+    <conn>
+      <src node_id="7" name="output" />
+      <dst node_id="15" name="input" />
+    </conn>
+    <conn>
+      <src node_id="15" name="output" />
+      <dst node_id="11" name="mInput" />
+    </conn>
+  </Connections>
+  <TempVar />
+  <TemplateVar />
+</Root>

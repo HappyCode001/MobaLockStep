@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: xiaobingAIA
+  m_Controller: {fileID: 9100000, guid: 12280e9d76bfa3546af2a57bd3b2720a, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -4304836385353429653, guid: 9a51762a4603c7042b0ed5a23caab3f9, type: 3}
+    m_OverrideClip: {fileID: -4304836385353429653, guid: 65540b1f1a2c2ba4eb5c4f2ca505f0e3, type: 3}
+  - m_OriginalClip: {fileID: 4189676145174806922, guid: 9a51762a4603c7042b0ed5a23caab3f9, type: 3}
+    m_OverrideClip: {fileID: 4189676145174806922, guid: 65540b1f1a2c2ba4eb5c4f2ca505f0e3, type: 3}
+  - m_OriginalClip: {fileID: 3618418563803250505, guid: 9a51762a4603c7042b0ed5a23caab3f9, type: 3}
+    m_OverrideClip: {fileID: 3618418563803250505, guid: 65540b1f1a2c2ba4eb5c4f2ca505f0e3, type: 3}
+  - m_OriginalClip: {fileID: -4852805973877523299, guid: 9a51762a4603c7042b0ed5a23caab3f9, type: 3}
+    m_OverrideClip: {fileID: -4852805973877523299, guid: 65540b1f1a2c2ba4eb5c4f2ca505f0e3, type: 3}
+  - m_OriginalClip: {fileID: -5513763276173637187, guid: 9a51762a4603c7042b0ed5a23caab3f9, type: 3}
+    m_OverrideClip: {fileID: -5513763276173637187, guid: 65540b1f1a2c2ba4eb5c4f2ca505f0e3, type: 3}
+  - m_OriginalClip: {fileID: 1240660139225978290, guid: 9a51762a4603c7042b0ed5a23caab3f9, type: 3}
+    m_OverrideClip: {fileID: 1240660139225978290, guid: 65540b1f1a2c2ba4eb5c4f2ca505f0e3, type: 3}
+  - m_OriginalClip: {fileID: 170362243895526971, guid: 9a51762a4603c7042b0ed5a23caab3f9, type: 3}
+    m_OverrideClip: {fileID: 170362243895526971, guid: 65540b1f1a2c2ba4eb5c4f2ca505f0e3, type: 3}
+  - m_OriginalClip: {fileID: 6200578666267062213, guid: 9a51762a4603c7042b0ed5a23caab3f9, type: 3}
+    m_OverrideClip: {fileID: 6200578666267062213, guid: 65540b1f1a2c2ba4eb5c4f2ca505f0e3, type: 3}
+  - m_OriginalClip: {fileID: -8691261365967096569, guid: 9a51762a4603c7042b0ed5a23caab3f9, type: 3}
+    m_OverrideClip: {fileID: -8691261365967096569, guid: 65540b1f1a2c2ba4eb5c4f2ca505f0e3, type: 3}

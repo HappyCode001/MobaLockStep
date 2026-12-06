@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae1b4bf4fe01e6746912b98a61be830f, type: 3}
+  m_Name: luxifa_skilltable
+  m_EditorClassIdentifier: 
+  attacks:
+  - animClip: attack01
+    lockFrames: 13
+    anims: []
+    moveTime: 0
+    moveDuration: 0
+    moveDistance: 0
+    effects:
+    - time: 0.2
+      prefab: {fileID: 7544364402375842093, guid: 84a48e0fdff157e4f97b0788d9684470, type: 3}
+      life: 1
+      anchor: 0
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+  - animClip: attack02
+    lockFrames: 13
+    anims: []
+    moveTime: 0
+    moveDuration: 0
+    moveDistance: 0
+    effects:
+    - time: 0.2
+      prefab: {fileID: 9114847978814339432, guid: 022e30352c76a6048af65aef8b1acd2d, type: 3}
+      life: 1
+      anchor: 0
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+  - animClip: attack03
+    lockFrames: 13
+    anims: []
+    moveTime: 0
+    moveDuration: 0
+    moveDistance: 0
+    effects:
+    - time: 0.2
+      prefab: {fileID: 6747452105708674015, guid: a51ef5ebc949d3b4e816a6a6927cd30e, type: 3}
+      life: 1
+      anchor: 0
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+  skills:
+  - animClip: cast
+    lockFrames: 15
+    anims: []
+    moveTime: 0
+    moveDuration: 0
+    moveDistance: 0
+    effects:
+    - time: 0
+      prefab: {fileID: 4547813557350321351, guid: 9aaff1748678cae4fa81f3eb09dd4452, type: 3}
+      life: 6
+      anchor: 2
+      boneKey: e_fire_l
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0
+      prefab: {fileID: 4547813557350321351, guid: 9aaff1748678cae4fa81f3eb09dd4452, type: 3}
+      life: 6
+      anchor: 2
+      boneKey: e_fire_r
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0.1
+      prefab: {fileID: 8666797301821593502, guid: d8dd90a882542c14db00a28af8f81a00, type: 3}
+      life: 1
+      anchor: 0
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+  - animClip: spell01
+    lockFrames: 11
+    anims: []
+    moveTime: 0.2
+    moveDuration: 0
+    moveDistance: 5
+    effects:
+    - time: 0
+      prefab: {fileID: 4198527938211304051, guid: ade93ce9c2e8e9447a9aa53c48334142, type: 3}
+      life: 1.5
+      anchor: 1
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0
+      prefab: {fileID: 8728744504411535196, guid: 36db7bd0ad47fc849ba756a331bef251, type: 3}
+      life: 0.2
+      anchor: 1
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0.2
+      prefab: {fileID: 4133345543087562680, guid: 8a849a0bb8a1d8e4a90a7d74a2a26e95, type: 3}
+      life: 0.7
+      anchor: 0
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0.2
+      prefab: {fileID: 6857637593852514388, guid: dd7ac1e8703ac53438e59d956aa59e8a, type: 3}
+      life: 1
+      anchor: 3
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0.2
+      prefab: {fileID: 849505559427848378, guid: cf7368cdc492abb4ea0bc478a230c938, type: 3}
+      life: 0.8
+      anchor: 2
+      boneKey: e_spine
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+  - animClip: cast
+    lockFrames: 8
+    anims: []
+    moveTime: 0
+    moveDuration: 0
+    moveDistance: 0
+    effects:
+    - time: 0
+      prefab: {fileID: 6726784734905145747, guid: 6db467ccd7801b242b5481541cd0e5f0, type: 3}
+      life: 1
+      anchor: 3
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0
+      prefab: {fileID: 8286555116992751960, guid: bde3c150013c2a342b7970dc806a7129, type: 3}
+      life: 6
+      anchor: 3
+      boneKey: 
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0
+      prefab: {fileID: 3341649239156776468, guid: a60142bb9c9c98f4581ae7182f30bea2, type: 3}
+      life: 6
+      anchor: 2
+      boneKey: e_t02
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+    - time: 0
+      prefab: {fileID: 2955097587911704306, guid: 9176773b82c03f54990bd912865cd4f6, type: 3}
+      life: 6
+      anchor: 2
+      boneKey: e_t01
+      offset: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
