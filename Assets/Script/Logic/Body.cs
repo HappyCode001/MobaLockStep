@@ -10,6 +10,12 @@ public class Body
 	// 关联的表现层同步对象（可为 null；物理本身不依赖它）
 	private SyncObject hero;
 
+	/// <summary>归属的同步对象（Hero / Minion / …；未关联时为 null）</summary>
+	public SyncObject Owner
+	{
+		get { return hero; }
+	}
+
 	// 普攻判定半径（原值 5f）
 	private const float ATTACK_RADIUS = 5f;
 
@@ -100,9 +106,18 @@ public class Body
 			if (body != this && IsInSector(position, shape.GetDirect(), FP.FromFloat(ATTACK_RADIUS), ATTACK_FOV_ANGLE, body.position))
 			{
 				hits.Add(body);
-				// 注意：hero 为 null 或不是 Hero 时 (hero as Hero) 会 NRE —— 既有缺陷（坑 8），本次不修
-				body.demage((hero as Hero).ATKValue);
 			}
+		}
+		if (hits.Count == 0)
+		{
+			return hits;
+		}
+		// 先收集再结算：小兵被这一下打死会在 TakeDamage 里把自己从 PhysicsWorld.bodies 摘掉，
+		// 在原 foreach 里边判定边结算会触发「集合已修改」异常
+		int atk = (hero as Hero).ATKValue;
+		foreach (Body hit in hits)
+		{
+			hit.demage(atk);
 		}
 		return hits;
 	}
@@ -128,18 +143,18 @@ public class Body
 		}
 	}
 
-	// 技能：身前生成临时盒，把盒内 Body 沿 z 轴推开（会先把自己沿 +z 挪 SKILL_OFFSET）
+	// 技能：身前生成临时盒，把盒内 Body 沿施法者正前方推到 SKILL_OFFSET 处
 	public void Skill_Over(List<Body> bodies)
 	{
-		Box skillBox = new Box(new FPVector2(SKILL_BOX_HALF_X, SKILL_BOX_HALF_Z), FP.FromFloat(0f), position + new FPVector2(SKILL_OFFSET, 0f));
-		position += new FPVector2(FP.Zero, FP.FromFloat(SKILL_OFFSET));
+		FPVector2 forward = new FPVector2(FPMathf.Sin(angle), FPMathf.Cos(angle));
+		// Box 的本地 +X 是「半长」（原实现的偏移也加在 X 上），转 90° − angle 让长边朝施法者正前方
+		Box skillBox = new Box(new FPVector2(SKILL_BOX_HALF_X, SKILL_BOX_HALF_Z), FP.FromFloat(90f) - angle, position + forward * FP.FromFloat(SKILL_OFFSET));
 		foreach (Body body in bodies)
 		{
 			if (body != this && CollisionArithmetic.Collide(skillBox, body.shape, out _, out _))
 			{
-				FP dz = position.z - body.position.z;
-				FP push = FP.FromFloat(SKILL_OFFSET) + dz;
-				body.position.z += push;
+				FP along = FPVector2.Dot(body.position - position, forward);
+				body.position += forward * (FP.FromFloat(SKILL_OFFSET) - along);
 			}
 		}
 	}
@@ -167,11 +182,11 @@ public class Body
 		return dot * dot >= distSq * cosHalfFov * cosHalfFov;
 	}
 
-	// 本地单机输入：vertical → x、horizontal → z（既有映射，不改）
+	// 本地单机输入：horizontal → x、vertical → z（与 Hero.ApplyCore 的映射一致）
 	public void Apply(inputAction action)
 	{
-		speed.x = FP.FromFloat(action.vertical);
-		speed.z = FP.FromFloat(action.horizontal);
+		speed.x = FP.FromFloat(action.horizontal);
+		speed.z = FP.FromFloat(action.vertical);
 	}
 
 	// 联机输入：直接取服务端原样带回的移动量（Horizental 为原作者拼写）

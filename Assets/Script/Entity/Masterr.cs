@@ -14,13 +14,17 @@ public class Masterr : SyncObject
 	/// <summary>逻辑物理体（Update 只做表现跟随，不反向写 body）</summary>
 	public Body body;
 
+	/// <summary>碰撞半径（Body 用；未启动时也能在 Inspector 调）</summary>
+	[SerializeField]
+	private float BodyRadius = 1f;
+
 	/// <summary>PhysicsWorld 未就绪的警告只打一次</summary>
 	private bool warnedNoWorld;
 
 	private void Start()
 	{
 		animator = GetComponentInChildren<Animator>();
-		body = new Body(transform.position.x, transform.position.z, 0f, 1f, this);
+		body = new Body(transform.position.x, transform.position.z, 0f, BodyRadius, this);
 		if (GameManeger.Instance == null || GameManeger.Instance.PhysicsWorld == null)
 		{
 			if (!warnedNoWorld)
@@ -50,5 +54,26 @@ public class Masterr : SyncObject
 			return;
 		}
 		transform.position = body.position.ToVecter3();
+	}
+
+	/// <summary>Scene 视图：绿色碰撞圈（未启动时按 Inspector 的 BodyRadius 画）</summary>
+	private void OnDrawGizmos()
+	{
+		Gizmos.color = Color.green;
+		Vector3 center = (body != null) ? body.position.ToVecter3() : transform.position;
+		DrawCircle(center + Vector3.up * 0.03f, BodyRadius);
+	}
+
+	private static void DrawCircle(Vector3 center, float radius)
+	{
+		int segments = 32;
+		Vector3 previous = center + new Vector3(radius, 0f, 0f);
+		for (int i = 1; i <= segments; i++)
+		{
+			float radians = 360f * i / segments * Mathf.Deg2Rad;
+			Vector3 current = center + new Vector3(Mathf.Cos(radians) * radius, 0f, Mathf.Sin(radians) * radius);
+			Gizmos.DrawLine(previous, current);
+			previous = current;
+		}
 	}
 }

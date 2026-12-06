@@ -63,6 +63,11 @@ public class PhysicsWorld
 			{
 				Body a = bodies[i];
 				Body b = bodies[j];
+				// 英雄之间不做位置修正：允许互相重叠，不再互相挤开（其它组合照旧）
+				if (a.Owner is Hero && b.Owner is Hero)
+				{
+					continue;
+				}
 				CollisionInfoPair? item = CollisionDetection(a, b);
 				if (item.HasValue)
 				{

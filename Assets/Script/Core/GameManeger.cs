@@ -39,8 +39,10 @@ public class GameManeger : MonoBehaviour
 	/// <summary>本地端口配置（当前逻辑未使用，保留序列化字段）。</summary>
 	public int localPort;
 
-	/// <summary>本地英雄 prefab（PlayerID 55）。</summary>
-	public GameObject HostHeroPF;
+	public Canvas Canvas;
+
+    /// <summary>本地英雄 prefab（PlayerID 55）。</summary>
+    public GameObject HostHeroPF;
 
 	/// <summary>本地英雄实例。</summary>
 	public GameObject HostHero;
@@ -108,7 +110,7 @@ public class GameManeger : MonoBehaviour
 			}
 			else
 			{
-				Debug.LogWarning("[配置] GameManeger.NetObeject 未赋值，KcpClient 可能没被激活");
+				LogTags.Config("GameManeger.NetObeject 未赋值，KcpClient 可能没被激活");
 			}
 			KcpClient = KcpClient.Instance;
 		}
@@ -124,7 +126,7 @@ public class GameManeger : MonoBehaviour
 		}
 		if (KcpClient == null)
 		{
-			Debug.LogError("[配置] 场景里找不到 KcpClient（KcpClient.Instance 为空），联机模式无法收发报文");
+			LogTags.ConfigError("场景里找不到 KcpClient（KcpClient.Instance 为空），联机模式无法收发报文");
 		}
 	}
 
@@ -133,7 +135,7 @@ public class GameManeger : MonoBehaviour
 		if (SimulateDisconnect != lastSimulateDisconnect)
 		{
 			lastSimulateDisconnect = SimulateDisconnect;
-			Debug.LogWarning("[测试] 断网模拟：" + (SimulateDisconnect ? "开（丢弃所有收发）" : "关（等待自动重连）"));
+			LogTags.Drop("断网模拟：" + (SimulateDisconnect ? "开（丢弃所有收发）" : "关（等待自动重连）"));
 		}
 		// 本地单测：输入队列有货就是一个逻辑帧（Apply → Step → Tick，顺序不可换）
 		if (isLocalTest && InputCollection.actions.Count > 0)
@@ -329,7 +331,10 @@ public class GameManeger : MonoBehaviour
 				Player = int.Parse(playerId),
 				Hp = hero.HP,
 				Atkcd = hero.ATKCD,
-				ComboCooldown = hero.ComboCooldown
+				ComboCooldown = hero.ComboCooldown,
+				MoveFrames = hero.MoveFrames,
+				MoveEndX = hero.MoveEndX.Raw,
+				MoveEndZ = hero.MoveEndZ.Raw
 			};
 			if (hero.body != null)
 			{
@@ -359,9 +364,12 @@ public class GameManeger : MonoBehaviour
 				body.speed = FPVector2.Zero;
 				hero.SnapRender();
 			}
-			hero.HP = state.Hp;
+			//hero.HP = state.Hp;
 			hero.ATKCD = state.Atkcd;
 			hero.ComboCooldown = state.ComboCooldown;
+			hero.MoveFrames = state.MoveFrames;
+			hero.MoveEndX = new FP(state.MoveEndX);
+			hero.MoveEndZ = new FP(state.MoveEndZ);
 		}
 	}
 
@@ -371,7 +379,7 @@ public class GameManeger : MonoBehaviour
 		// ★ [修复] 离线单机路径同样要防 prefab/相机缺失，否则 Awake 直接中断
 		if (HostHeroPF == null || RemoteHeroPF == null)
 		{
-			Debug.LogError("[配置] GameManeger.HostHeroPF / RemoteHeroPF 未赋值，无法生成英雄");
+			LogTags.ConfigError("GameManeger.HostHeroPF / RemoteHeroPF 未赋值，无法生成英雄");
 			return;
 		}
 		HostHero = Instantiate<GameObject>(HostHeroPF);
@@ -389,13 +397,27 @@ public class GameManeger : MonoBehaviour
 		}
 		else
 		{
-			Debug.LogWarning("[配置] 主相机没有 MOBACameraFollow，不跟随本地英雄");
+			LogTags.Config("主相机没有 MOBACameraFollow，不跟随本地英雄");
 		}
 	}
 
 	/// <summary>联机开局/重连：清场 → 按 PlayerList 生成双方英雄 → 相机/AI 输入挂载。</summary>
 	public void InitHero(PlayerList list)
 	{
+		// ★ [修复] 只摘旧英雄的 body，不碰小兵：原来 bodies.Clear() 把小兵也从物理世界摘掉，
+		// 而 Minion.registered 仍是 true → Register() 提前返回，小兵永远回不来（位置冻住、不参与碰撞）。
+		// CDCount 也不再一刀清空（那会让 Minion/MinionAI 的 ticking 卡在 true，Hook() 永远挂不上）；
+		// 旧英雄改为在 Hero.OnDestroy 里自己摘回调和 body。
+		if (PhysicsWorld != null)
+		{
+			foreach (Hero hero in HeroTb.Values)
+			{
+				if (hero != null && hero.body != null)
+				{
+					PhysicsWorld.bodies.Remove(hero.body);
+				}
+			}
+		}
 		foreach (Hero hero in HeroTb.Values)
 		{
 			if (hero != null)
@@ -407,61 +429,38 @@ public class GameManeger : MonoBehaviour
 		// ★ [修复] prefab 引用没挂上时，原来的 Instantiate(null) 会抛异常并中断整批报文处理
 		if (HostHeroPF == null || RemoteHeroPF == null)
 		{
-			Debug.LogError("[配置] GameManeger.HostHeroPF / RemoteHeroPF 未赋值，无法生成英雄");
+			LogTags.ConfigError("GameManeger.HostHeroPF / RemoteHeroPF 未赋值，无法生成英雄");
 			return;
-		}
-		if (PhysicsWorld != null)
-		{
-			PhysicsWorld.bodies.Clear();
-		}
-		if (DelegeteList.Instant != null)
-		{
-			DelegeteList.Instant.CDCount = null;
 		}
 		if (KcpClient.Instance != null)
 		{
 			KcpClient.Instance.LastFrame = int.MinValue;
 		}
-		foreach (string playerId in list.PlayerID)
+		// ★ [定角色] 主机角色固定归 PlayerIdA("55")，其余归远程角色：两台机器算出来一样，与「我是谁」无关。
+		// 谁操控哪个只看自己那台的 KcpClient.conv —— conv=55 的那台操控主机角色，conv=66 的那台操控远程角色。
+		KcpClient net = Net;
+		List<string> playerIds = new List<string>(list.PlayerID);
+		playerIds.Sort();
+		string selfId = ((net != null) ? net.conv.ToString() : ((playerIds.Count > 0) ? playerIds[0] : PlayerIdA));
+		HostHero = null;
+		RemoteHero = null;
+		foreach (string playerId in playerIds)
 		{
-			if (playerId == PlayerIdA)
+			bool isHost = playerId == PlayerIdA;
+			GameObject go = Instantiate(isHost ? HostHeroPF : RemoteHeroPF);
+			go.transform.position = (isHost ? new Vector3(6f, 0f, 6f) : new Vector3(-6f, 0f, -6f));
+			go.name = playerId;
+			HeroTb.Add(playerId, go.GetComponent<Hero>());
+			if (isHost)
 			{
-				HostHero = Instantiate<GameObject>(HostHeroPF);
-				HostHero.transform.position = new Vector3(6f, 0f, 6f);
-				HostHero.name = playerId;
+				HostHero = go;
 			}
 			else
 			{
-				RemoteHero = Instantiate<GameObject>(RemoteHeroPF);
-				RemoteHero.transform.position = new Vector3(-6f, 0f, -6f);
-				RemoteHero.name = playerId;
-			}
-		}
-		foreach (string playerId in list.PlayerID)
-		{
-			if (playerId == PlayerIdA)
-			{
-				HeroTb.Add(PlayerIdA, HostHero.GetComponent<Hero>());
-			}
-			else
-			{
-				HeroTb.Add(playerId, RemoteHero.GetComponent<Hero>());
+				RemoteHero = go;
 			}
 		}
 		Hero localHero = null;
-		// ★ [修复] 原来直接读序列化字段 KcpClient，Awake 顺序不对时为 null → 这里 NRE
-		//（2026-11-30 场景重建后实测：ResolvingPakege.Resolve → InitHero 第 338 行）
-		KcpClient net = Net;
-		string selfId;
-		if (net != null)
-		{
-			selfId = net.conv.ToString();
-		}
-		else
-		{
-			selfId = (HeroTb.Count > 0) ? new List<string>(HeroTb.Keys)[0] : PlayerIdA;
-			Debug.LogWarning("[配置] 取不到 KcpClient.conv，临时用 " + selfId + " 认定本地英雄");
-		}
 		HeroTb.TryGetValue(selfId, out localHero);
 		if (localHero == null)
 		{
@@ -474,7 +473,7 @@ public class GameManeger : MonoBehaviour
 		{
 			// ★ [修复] 主相机没挂跟随脚本时运行时补一个，否则镜头永远停在一个地方（看起来像"人不动"）
 			follow = mainCam.gameObject.AddComponent<MOBACameraFollow>();
-			Debug.LogWarning("[配置] 主相机没有 MOBACameraFollow，已运行时补挂（建议在场景里手动挂上并保存）");
+			LogTags.Config("主相机没有 MOBACameraFollow，已运行时补挂（建议在场景里手动挂上并保存）");
 		}
 		if (follow != null)
 		{
@@ -492,6 +491,16 @@ public class GameManeger : MonoBehaviour
 			InputCollection inputCollection = localHero.gameObject.AddComponent<InputCollection>();
 			inputCollection.isTest = isLocalTest;
 		}
+		string remoteId = "";
+		foreach (string id in list.PlayerID)
+		{
+			if (id != selfId)
+			{
+				remoteId = id;
+				break;
+			}
+		}
+		LogTags.Start($"英雄已生成：本地 {selfId} / 远端 {remoteId}");
 	}
 
 	/// <summary>地图初始化（当前只遍历一次 MapRoot 子节点；保留调用以维持原有副作用）。</summary>

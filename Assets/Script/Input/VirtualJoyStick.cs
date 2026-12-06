@@ -20,6 +20,13 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 	[Range(0f, 1f)]
 	public float deadZone = 0.12f;
 
+	// ★ [新增] 2026-12-07：动态摇杆（无底盘）——手柄按下才出现在按下点，圆心就是按下点
+	// 满推行程：手指离按下点这么远时 Value 到 1（参考像素，会被 CanvasScaler 缩放）
+	public float travelRadius = 150f;
+
+	// 松手后是否隐藏手柄（动态摇杆必须隐藏，否则会留一个定死的摇杆在层上）
+	public bool hideWhenIdle = true;
+
 	// 底盘有效半径下限（原值 0.01f）：小于等于它就不算值
 	private const float MinRadius = 0.01f;
 
@@ -30,6 +37,9 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 	private bool _tracking;
 
 	private Vector2 _value;
+
+	// ★ [新增] 2026-12-07：本次按下的点位（触摸区域局部坐标），动态摇杆的圆心
+	private Vector2 _pressOffset;
 
 	// 当前摇杆值（已按半径归一化，长度 ≤ 1；松手/禁用即归零）
 	public Vector2 Value
@@ -50,11 +60,21 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 		{
 			_uiCamera = canvas.worldCamera;
 		}
-		if (handle != null)
+		// ★ [修复] 2026-12-07：handle 没拖字段时不再静默（表现是「功能正常但手柄图标不动」），
+		// 直接取第一个子物体当手柄；实在没有子物体才报错。
+		if (handle == null && _area.childCount > 0)
+		{
+			handle = _area.GetChild(0) as RectTransform;
+		}
+		if (handle == null)
+		{
+			Debug.LogError("[" + name + "] 没有可用的摇杆手柄（handle 字段为空且没有子物体），手柄不会跟随手指", this);
+		}
+		else
 		{
 			if (handle.parent != _area)
 			{
-				Debug.LogWarning("[" + name + "] Handle 建议作为 Background 的子物体，否则位置可能不对", this);
+				Debug.LogWarning("[" + name + "] 手柄应作为本节点（触摸区域）的子物体，否则位置会算错", this);
 			}
 			// 手柄锚点/轴心统一居中（原写法 anchorMax、anchorMin 各赋一次同一个值）
 			Vector2 center = new Vector2(0.5f, 0.5f);
@@ -62,6 +82,12 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 			handle.anchorMin = center;
 			handle.pivot = center;
 			handle.anchoredPosition = Vector2.zero;
+			// ★ [新增] 2026-12-07：动态摇杆平时不显示，按下才出现在按下点
+			// 若手柄就是本节点（脚本挂在手柄上），隐藏会把触摸区域一起关掉，所以排除这种情况
+			if (hideWhenIdle && handle.gameObject != gameObject)
+			{
+				handle.gameObject.SetActive(false);
+			}
 		}
 	}
 
@@ -71,6 +97,18 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 		{
 			_tracking = true;
 			IsHeld = true;
+			// ★ [新增] 2026-12-07：把按下点记成圆心，手柄直接出现在这里（不再围绕固定底盘）
+			// 注意：ScreenPointToLocalPointInRectangle 给的是「相对 pivot」的坐标，
+			// 而 anchoredPosition 是「相对锚点（Awake 里固定成居中 0.5）」的坐标，差一个 rect.center。
+			if (RectTransformUtility.ScreenPointToLocalPointInRectangle(_area, e.position, _uiCamera, out Vector2 pressLocal))
+			{
+				_pressOffset = pressLocal - _area.rect.center;
+			}
+			if (handle != null)
+			{
+				handle.gameObject.SetActive(true);
+				handle.anchoredPosition = _pressOffset;
+			}
 			UpdateValue(e.position);
 		}
 	}
@@ -89,11 +127,7 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 		{
 			_tracking = false;
 			IsHeld = false;
-			Value = Vector2.zero;
-			if (handle != null)
-			{
-				handle.anchoredPosition = Vector2.zero;
-			}
+			Release();
 		}
 	}
 
@@ -104,14 +138,10 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 		{
 			return;
 		}
-		// 底盘 rect 在一次求值内不变，缓存避免重复取
-		Rect rect = _area.rect;
-		Vector2 offset = local - rect.center;
-		float radius = Mathf.Min(rect.width, rect.height) * 0.5f;
-		if (radius <= MinRadius)
-		{
-			return;
-		}
+		// ★ [变更] 2026-12-07：圆心由「区域中心」改成「本次按下点」，半径改由 travelRadius 给（动态摇杆没有底盘 rect）
+		// 统一换到锚点坐标系再相减（local 是相对 pivot，anchoredPosition 是相对中心锚点）
+		Vector2 offset = (local - _area.rect.center) - _pressOffset;
+		float radius = Mathf.Max(MinRadius, travelRadius);
 		Vector2 dir = offset / radius;
 		if (dir.sqrMagnitude > 1f)
 		{
@@ -120,9 +150,24 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 		Value = ((dir.magnitude < deadZone) ? Vector2.zero : dir);
 		if (handle != null)
 		{
-			float travel = radius * handleRange;
-			float limit = Mathf.Max(0f, travel - handle.rect.width * 0.5f);
-			handle.anchoredPosition = dir * limit;
+			// 手柄跟着手指走，最远到 travelRadius × handleRange
+			handle.anchoredPosition = _pressOffset + dir * (radius * handleRange);
+		}
+	}
+
+	// 松手/禁用：归零并把手柄收起来（动态摇杆平时不该留一个定死的圆在屏幕上）
+	private void Release()
+	{
+		Value = Vector2.zero;
+		if (handle == null)
+		{
+			return;
+		}
+		handle.anchoredPosition = Vector2.zero;
+		// 若手柄就是本节点（脚本挂在手柄上），隐藏会把触摸区域一起关掉，所以排除这种情况
+		if (hideWhenIdle && handle.gameObject != gameObject)
+		{
+			handle.gameObject.SetActive(false);
 		}
 	}
 
@@ -130,10 +175,6 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 	{
 		_tracking = false;
 		IsHeld = false;
-		Value = Vector2.zero;
-		if (handle != null)
-		{
-			handle.anchoredPosition = Vector2.zero;
-		}
+		Release();
 	}
 }

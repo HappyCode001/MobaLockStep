@@ -18,6 +18,11 @@ public struct inputAction
 	// 本帧技能
 	public bool Skill_1;
 
+	// ★ [新增] 2026-12-07：技能 2 / 技能 3（Skill_1 仍是「下一个技能」循环语义）
+	public bool Skill_2;
+
+	public bool Skill_3;
+
 	// 空白帧（无方向、无普攻）
 	public bool isBlank;
 }

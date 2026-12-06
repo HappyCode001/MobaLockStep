@@ -71,10 +71,12 @@ public class ResolvingPakege : MonoBehaviour
 			return;
 		}
 		PlayerList playerList = PlayerList.Parser.ParseFrom(bytes, 4, bytes.Length - 4);
-		Debug.Log($"[状态] 握手成功，房间 {playerList.PlayerID.Count} 人：{((playerList.PlayerID.Count >= 2) ? "对局存在，进入并追帧" : "暂无对局，等待")}");
+		int count = playerList.PlayerID.Count;
+		LogTags.Hello($"收到名单 {count} 人");
+		LogTags.Room(count >= 2 ? $"房间开启（{count}/2）：{string.Join(",", playerList.PlayerID)}" : $"等待玩家（{count}/2）");
 		if (!playerList.PlayerID.Contains(net.conv.ToString()))
 		{
-			Debug.Log("[状态] 快照里还没有自己，等待正式开局广播");
+			LogTags.Room("名单里还没有自己，等待开局广播");
 			return;
 		}
 		if (playerList.PlayerID.Count > 0)
@@ -101,7 +103,7 @@ public class ResolvingPakege : MonoBehaviour
 		{
 			if (net.RequestReplay())
 			{
-				Debug.LogWarning($"[状态] 帧不连续：本地 {net.LastFrame} → 收到 {frame}，已请求补帧");
+				LogTags.ReplayWarn($"帧不连续：本地 {net.LastFrame} → 收到 {frame}，已请求补帧");
 			}
 			return;
 		}
@@ -123,7 +125,7 @@ public class ResolvingPakege : MonoBehaviour
 		{
 			GameManeger.Instance.ApplySnapshot(frameBatch.Snapshot);
 			net.LastFrame = frameBatch.Snapshot.Frame;
-			Debug.Log($"[状态] 关键帧：本地 {lastFrame} → 帧 {frameBatch.Snapshot.Frame}（位置/血量直接覆盖）");
+			LogTags.Replay($"关键帧：本地 {lastFrame} → 帧 {frameBatch.Snapshot.Frame}（位置/血量直接覆盖）");
 		}
 		int applied = 0;
 		foreach (Herolist frame in frameBatch.Frames)
@@ -134,7 +136,7 @@ public class ResolvingPakege : MonoBehaviour
 			}
 		}
 		net.Replaying = false;
-		Debug.Log($"[状态] 追帧：本地 {lastFrame} → {net.LastFrame}（回放 {applied}/{frameBatch.Frames.Count} 帧，服务端帧 {frameBatch.ServerFrame}）");
+		LogTags.Replay($"追帧：本地 {lastFrame} → {net.LastFrame}（回放 {applied}/{frameBatch.Frames.Count} 帧，服务端帧 {frameBatch.ServerFrame}）");
 		if (frameBatch.Frames.Count > 0 && net.LastFrame < frameBatch.ServerFrame)
 		{
 			net.RequestReplay(force: true);

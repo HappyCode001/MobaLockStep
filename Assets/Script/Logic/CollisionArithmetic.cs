@@ -135,7 +135,9 @@ public static class CollisionArithmetic
 		return true;
 	}
 
-	// 注意：既有缺陷——这里的 dist 其实是「距离」，却拿去和 radiusSum² 比较（坑 6），本次不修
+	// 圆 vs 圆：距离与半径和比较
+	// ★ [修复] 2026-12-02：原来拿「距离」和「半径和²」比较，并对距离又开了一次根，
+	// 导致实际接触距离变成半径和的平方（半径 1+1 时会推到 4 米）。现在直接用距离。
 	private static bool CircleVsCircle(Circle ca, Circle cb, out FPVector2 normal, out FP depth)
 	{
 		normal = FPVector2.Zero;
@@ -143,7 +145,7 @@ public static class CollisionArithmetic
 		FPVector2 delta = cb.pos - ca.pos;
 		FP radiusSum = ca.Radius + cb.Radius;
 		FP dist = delta.Magnitude();
-		if (dist > radiusSum * radiusSum)
+		if (dist > radiusSum)
 		{
 			return false;
 		}
@@ -154,9 +156,8 @@ public static class CollisionArithmetic
 			depth = radiusSum;
 			return true;
 		}
-		FP len = FP.Sqrt(dist);
-		normal = new FPVector2(delta.x / len, delta.z / len);
-		depth = radiusSum - len;
+		normal = new FPVector2(delta.x / dist, delta.z / dist);
+		depth = radiusSum - dist;
 		return true;
 	}
 }

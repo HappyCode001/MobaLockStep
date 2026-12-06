@@ -1,75 +1,122 @@
-// 职责：Animator 访问器：缓存 animator 引用，统一参数/触发器访问
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：去反编译强转、补 animator 判空、简化 run 判定、删空 Update
+// 职责：Animation 访问器：缓存 Animation 引用，按片段名播放（Legacy Animation）
+// ★ [变更] 2026-12-06：动画系统由 Animator 换成 Animation；片段名做成字段，可在 Inspector 里填
 using UnityEngine;
 
 public class AnimatorContror : MonoBehaviour
 {
-	/// <summary>模型上的 Animator（Awake 时从子物体缓存）</summary>
-	public Animator animator;
+	/// <summary>模型上的 Animation（Awake 时从子物体缓存）</summary>
+	public Animation animation;
 
-	/// <summary>缺 Animator 的警告只打一次</summary>
-	private bool warnedMissingAnimator;
+	[Header("片段名（按自己的资源填）")]
+	public string IdleClip = "idle01";
+	public string RunClip = "run";
+	public string[] AttackClips = { "attack01", "attack02", "attack03" };
+	public string DeathClip = "death01";
+
+	/// <summary>当前是跑还是站（null = 还没播过）</summary>
+	private bool? lastRun;
 
 	private void Awake()
 	{
-		animator = GetComponentInChildren<Animator>();
+		animation = GetComponentInChildren<Animation>();
 	}
 
 	private void Start()
 	{
-		if (animator == null)
+		if (animation != null)
 		{
-			WarnMissingAnimator();
-			return;
-		}
-		animator.speed = 1f;
-	}
-
-	/// <summary>按连击段数播普攻（1/2/3 → a1/a2/a3）</summary>
-	public void ATKPlay(int combocount)
-	{
-		if (animator == null)
-		{
-			WarnMissingAnimator();
-			return;
-		}
-		switch (combocount)
-		{
-		case 1:
-			animator.SetTrigger("a1");
-			break;
-		case 2:
-			animator.SetTrigger("a2");
-			break;
-		case 3:
-			animator.SetTrigger("a3");
-			break;
+			animation.playAutomatically = false;
 		}
 	}
 
-	/// <summary>按输入刷新 run 状态与普攻触发器</summary>
-	public void Aplly(inputAction input)
+	private void Update()
 	{
-		if (animator == null)
+		// 攻击/技能/死亡是一次性片段，播完回到待机（idle/run 是循环的，不会走到这里）
+		if (animation == null || animation.isPlaying)
 		{
-			WarnMissingAnimator();
 			return;
 		}
-		animator.SetBool("run", input.horizontal != 0f || input.vertical != 0f);
-		if (input.attack)
-		{
-			animator.SetTrigger("at");
-		}
+		PlayState(lastRun == true);
 	}
 
-	private void WarnMissingAnimator()
+	/// <summary>跑 / 站切换（状态没变就不打断正在播的动画）</summary>
+	public void SetRun(bool run)
 	{
-		if (warnedMissingAnimator)
+		if (lastRun == run)
 		{
 			return;
 		}
-		warnedMissingAnimator = true;
-		Debug.LogWarning($"[动画] {name}：没找到 Animator，动画调用已跳过；逻辑帧不受影响。", this);
+		lastRun = run;
+		PlayState(run);
+	}
+
+	/// <summary>按连击段数播普攻（1/2/3 → AttackClips[0..2]）</summary>
+	public void ATKPlay(int combo)
+	{
+		Play(AttackClipName(combo));
+	}
+
+	/// <summary>播指定名字的技能片段（三个技能各有自己的剪辑名）</summary>
+	public void SkillPlay(string clipName)
+	{
+		Play(clipName);
+	}
+
+	/// <summary>播死亡片段</summary>
+	public void DeathPlay()
+	{
+		Play(DeathClip);
+	}
+
+	/// <summary>普攻片段长度（秒），没有返回 0</summary>
+	public float GetAttackClipLength(int combo)
+	{
+		return GetClipLength(AttackClipName(combo));
+	}
+
+	/// <summary>片段长度（秒），没有返回 0</summary>
+	public float GetClipLength(string clipName)
+	{
+		AnimationClip clip = GetClip(clipName);
+		return (clip != null) ? clip.length : 0f;
+	}
+
+	/// <summary>播片段：重复触发从头播，片段不存在则跳过</summary>
+	private void Play(string clipName)
+	{
+		if (GetClip(clipName) == null)
+		{
+			return;
+		}
+		animation.Play(clipName, PlayMode.StopSameLayer);
+	}
+
+	/// <summary>跑 / 站之间的淡入淡出</summary>
+	private void PlayState(bool run)
+	{
+		string clipName = run ? RunClip : IdleClip;
+		if (GetClip(clipName) == null)
+		{
+			return;
+		}
+		animation.CrossFade(clipName, 0.1f);
+	}
+
+	private AnimationClip GetClip(string clipName)
+	{
+		if (animation == null || string.IsNullOrEmpty(clipName))
+		{
+			return null;
+		}
+		return animation.GetClip(clipName);
+	}
+
+	private string AttackClipName(int combo)
+	{
+		if (AttackClips == null || AttackClips.Length == 0)
+		{
+			return null;
+		}
+		return AttackClips[Mathf.Clamp(combo - 1, 0, AttackClips.Length - 1)];
 	}
 }

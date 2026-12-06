@@ -3,6 +3,7 @@
 // ◇ [优化] 2026-11-30：去反编译 Object 强转、删空构造函数、局部变量改名（SmoothDamp 参数原样保留）
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 public class MOBACameraFollow : MonoBehaviour
 {
 	/// <summary>跟随目标（英雄 transform）</summary>

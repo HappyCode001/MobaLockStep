@@ -80,6 +80,25 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 
 	private ResolvingPakege resolving;
 
+	/// <summary>
+	/// 收包分发器（懒取单例）。
+	/// ★ [修复] 原来在 Awake 里一次性缓存 ResolvingPakege.Instant：两个组件都挂在 NetObject 上且
+	/// KcpClient 排在前面，KcpClient.Awake 先跑，此时 ResolvingPakege.Instant 还是 null，
+	/// 缓存值就永远是 null —— 收包循环把每个包都丢进 `resolving?.MesEnqueue` 的空引用，
+	/// 表现是“连上了、心跳不断、但永远不会握手/初始化英雄”。改成用时再取。
+	/// </summary>
+	private ResolvingPakege Resolving
+	{
+		get
+		{
+			if (resolving == null)
+			{
+				resolving = ResolvingPakege.Instant;
+			}
+			return resolving;
+		}
+	}
+
 	/// <summary>进程启动以来的毫秒数（唯一允许的时间源：Time.realtimeSinceStartup 会被帧量化）</summary>
 	public static double NowMs => Clock.Elapsed.TotalMilliseconds;
 
@@ -91,7 +110,6 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 	{
 		Instance = this;
 		EnableTimerResolution();
-		resolving = ResolvingPakege.Instant;
 		client = new UdpClient(0);
 		kcp = new SimpleSegManager.Kcp(conv, this, null);
 		kcp.NoDelay(1, 10, 2, 1);
@@ -101,8 +119,13 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 
 	private void Start()
 	{
+		// ★ [修复] Start 一定在所有 Awake 之后：这里再确认一次分发器是否可用，缺组件就别静默丢包
+		if (Resolving == null)
+		{
+			LogTags.ConfigError("场景里找不到 ResolvingPakege，收到的报文不会被处理（不会握手、不会初始化英雄）");
+		}
 		StartReciveClientUdpByte();
-		Debug.Log($"[状态] 连接中 → {EndPoint}（conv={conv}）");
+		LogTags.Connect($"连接中 → {EndPoint}（conv={conv}）");
 		SendHello();
 		Task.Run(async () =>
 		{
@@ -115,7 +138,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 				{
 					byte[] res = memoryOwner.Memory.Span.Slice(0, length).ToArray();
 					memoryOwner.Dispose();
-					resolving?.MesEnqueue(res);
+					Resolving?.MesEnqueue(res);
 				}
 				await Task.Delay(NetPollMs);
 			}
@@ -135,7 +158,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 		}
 		if (Time.realtimeSinceStartup - lastRecvTime > ReconnectTimeout)
 		{
-			Debug.LogWarning($"[状态] 超时：{ReconnectTimeout:F1}s 未收到服务器数据（本地帧 {LastFrame}），判定断线");
+			LogTags.Drop($"超时：{ReconnectTimeout:F1}s 未收到服务器数据（本地帧 {LastFrame}），判定断线");
 			Reconnect();
 		}
 	}
@@ -156,7 +179,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 		}
 		lastReplayRequest = Time.realtimeSinceStartup;
 		SendPacket(2, new ReplayRequest { FromFrame = LastFrame }.ToByteArray());
-		Debug.Log($"[状态] 请求追帧：本地帧 {LastFrame} → 服务器");
+		LogTags.Replay($"请求追帧：本地帧 {LastFrame} → 服务器");
 		return true;
 	}
 
@@ -169,7 +192,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 		}
 		reconnecting = true;
 		reconnectCount++;
-		Debug.LogWarning($"[状态] 断线重连第 {reconnectCount} 次：重建 socket（源端口会变，conv 不变 = {conv}）");
+		LogTags.Drop($"断线重连第 {reconnectCount} 次：重建 socket（源端口会变，conv 不变 = {conv}）");
 		try
 		{
 			client.Dispose();
@@ -182,7 +205,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 		kcp = new SimpleSegManager.Kcp(conv, this, null);
 		kcp.NoDelay(1, 10, 2, 1);
 		lastRecvTime = Time.realtimeSinceStartup;
-		resolving?.MesPackages.Clear();
+		Resolving?.MesPackages.Clear();
 		Replaying = false;
 		StartReciveClientUdpByte();
 		SendHello();
@@ -307,7 +330,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 				// 重连时会主动 Dispose 掉旧 socket，这种退出是预期行为，不用吓人
 				if (!reconnecting)
 				{
-					Debug.LogWarning($"[Kcp] 收包循环退出: {e.Message}");
+					LogTags.Error($"收包循环退出: {e.Message}");
 				}
 				break;
 			}
