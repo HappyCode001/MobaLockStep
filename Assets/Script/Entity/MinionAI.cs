@@ -133,8 +133,7 @@ public class MinionAI : MonoBehaviour
 		{
 			return null;
 		}
-		// ★ [修复] 联机要按 PlayerID 升序遍历，两台机器顺序才一致（原来先塞 HostHero/RemoteHero
-		// 再走 Dictionary.Values，顺序不保证 —— 距离相等时两端选出的目标可能不同，会分叉）
+		// 按 PlayerID 升序遍历，两台机器顺序才一致（距离相等时选出的目标不能分叉）
 		if (gm.HeroTb != null && gm.HeroTb.Count > 0)
 		{
 			List<string> ids = new List<string>(gm.HeroTb.Keys);

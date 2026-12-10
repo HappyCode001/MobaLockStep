@@ -1,6 +1,4 @@
 // 职责：移动端按钮（按下/抬起 → 输入标志）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：抽出按下/抬起两个私有方法消除三处重复，去反编译临时变量与无用 using
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -54,7 +52,7 @@ public class VirtualButten : MonoBehaviour, IPointerDownHandler, IEventSystemHan
 		}
 	}
 
-	// 置按下态并派发 onDown（先改状态再派发，与原先一致）
+	// 置按下态并派发 onDown（先改状态再派发）
 	private void RaiseDown()
 	{
 		IsPressed = true;
@@ -64,7 +62,7 @@ public class VirtualButten : MonoBehaviour, IPointerDownHandler, IEventSystemHan
 		}
 	}
 
-	// 置抬起态并派发 onUp（先改状态再派发，与原先一致）
+	// 置抬起态并派发 onUp（先改状态再派发）
 	private void RaiseUp()
 	{
 		IsPressed = false;

@@ -1,6 +1,4 @@
 // 职责：相机平滑跟随
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：去反编译 Object 强转、删空构造函数、局部变量改名（SmoothDamp 参数原样保留）
 using UnityEngine;
 
 [DefaultExecutionOrder(-100)]

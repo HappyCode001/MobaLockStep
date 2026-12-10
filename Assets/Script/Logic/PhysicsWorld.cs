@@ -1,6 +1,4 @@
 // 职责：物理世界：步进、重力/摩擦力、O(n²) 碰撞检测
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：碰撞对列表改字段复用（去掉每逻辑帧 new List），补判空 + 一次性告警
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,13 +10,13 @@ public class PhysicsWorld
 	// 下一个要分配的物理体编号
 	public int bodyID = 1;
 
-	// 物理步长（秒）；位置积分另外再乘 15，见 Step
+	// 物理步长（秒）；位置积分另外再乘 POSITION_SCALE
 	public FP Fixed_DT = FP.FromFloat(1f / 60f);
 
 	// 已执行的物理帧数（原拼写 Frarme 保留）
 	public int FrarmeCount = 0;
 
-	// 位置积分倍率（原值 15；属时序常量，禁止改动）
+	// 位置积分倍率 15，属时序常量禁改
 	private const int POSITION_SCALE = 15;
 
 	// 碰撞对缓存：每逻辑帧 Clear 后复用（前提：Step 不重入，CD 回调里也不会调 Step）
@@ -63,7 +61,7 @@ public class PhysicsWorld
 			{
 				Body a = bodies[i];
 				Body b = bodies[j];
-				// 英雄之间不做位置修正：允许互相重叠，不再互相挤开（其它组合照旧）
+				// Hero 之间不做位置修正：允许互相重叠（其它组合照旧）
 				if (a.Owner is Hero && b.Owner is Hero)
 				{
 					continue;

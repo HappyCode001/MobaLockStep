@@ -1,6 +1,4 @@
 // 职责：定点三角函数（参数/返回均为「度」，360 项查表）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：魔法数字提取为 private const、局部变量语义化（查表与插值逻辑逐行未动）
 using System;
 
 public static class FPMathf
@@ -23,7 +21,7 @@ public static class FPMathf
 	// 0..360 度的 sin 定点值，步长 1 度（共 361 项）
 	private static readonly long[] SinTable;
 
-	// PI 的定点值（度制三角函数用不到，原公开字段保留）
+	// PI 的定点值（度制三角函数用不到）
 	public static readonly FP PI;
 
 	static FPMathf()
@@ -66,7 +64,7 @@ public static class FPMathf
 		return deg;
 	}
 
-	// 夹取到 [min, max]；注意 min > max 时按原行为抛 ArgumentException
+	// 夹取到 [min, max]；min > max 时抛 ArgumentException
 	public static FP Clamp(FP value, FP min, FP max)
 	{
 		if (min > max)

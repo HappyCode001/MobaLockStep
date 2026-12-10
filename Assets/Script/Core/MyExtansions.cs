@@ -1,6 +1,4 @@
 // 职责：扩展方法（ToFP/Truncate/ForEach 等）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：补注释、收敛代码格式，方法名/签名与行为保持不变
 using System;
 using System.Collections.Generic;
 

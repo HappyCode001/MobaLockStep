@@ -1,6 +1,4 @@
 // 职责：血条（uGUI Slider，挂在英雄头顶）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：去反编译强转、头顶偏移提静态字段、补预制体/Canvas/相机判空、删空 Update
 using UnityEngine;
 using UnityEngine.UI;
 

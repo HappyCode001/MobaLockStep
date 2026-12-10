@@ -1,6 +1,4 @@
 // 职责：小兵（SyncObject 派生，可被攻击）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：去反编译强转、print 改 Debug.Log、补 PhysicsWorld/body 判空、公开字段加注释
 using UnityEngine;
 
 public class Masterr : SyncObject

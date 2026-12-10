@@ -1,7 +1,4 @@
 // 职责：收包→主线程分发（mesType 0/1/3，帧号校验）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：按 mesType 拆成三个私有方法、去掉没用的计数器字段、
-//          每个报文先验长度、单例取值改成局部变量缓存（空引用只判一次）
 using System;
 using System.Collections.Concurrent;
 using UnityEngine;
@@ -143,10 +140,7 @@ public class ResolvingPakege : MonoBehaviour
 		}
 	}
 
-	/// <summary>
-	/// 应用一帧：只接受「比本地新」的帧（追帧批允许跳号）；实时帧另外由调用方保证连续。
-	/// 回放期间不上报校验/快照，避免把中间状态当成权威状态发出去。
-	/// </summary>
+	/// <summary>应用一帧：只接受比本地新的帧（追帧批允许跳号），实时帧的连续性由调用方保证；回放期间不上报校验/快照，避免把中间状态当成权威状态发出去。</summary>
 	private bool ApplyFrame(Herolist hl, bool log)
 	{
 		KcpClient net = KcpClient.Instance;

@@ -1,3 +1,4 @@
+// 职责：按时间把还原出的 VFX 数据回放成材质参数与 transform 变化（滚动 UV / 摄像机朝向 / 曲线动画 / 材质流动）
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -159,8 +160,7 @@ namespace LvbuRestore.Motion
                 if (motion.pathId == record.pathId)
                     return;
             motions.Add(record);
-            // The five observed 2x2 / 3x3 authored sheets have their native UV module off.
-            // Use per-particle lifetime playback as a fallback; original FPS is not stored.
+            // The five observed 2x2 / 3x3 authored sheets have native UV off: fall back to per-particle lifetime playback (original FPS not stored).
             if (record.kind == "EffectMaterialScript" && record.material != null && record.material.candidateTilesX > 1
                 && TryGetComponent<ParticleSystem>(out var particles))
             {

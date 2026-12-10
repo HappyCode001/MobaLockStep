@@ -1,6 +1,4 @@
 // 职责：定点二维向量（x/z 平面）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：去掉 Debug 的装箱强转，补成员注释（运算逻辑未动）
 using UnityEngine;
 
 public struct FPVector2
@@ -91,8 +89,7 @@ public struct FPVector2
 		return distans.x * normal.z - distans.z * normal.x;
 	}
 
-	// 注意：这不是归一化——返回 (x²/(x²+z²), z²/(x²+z²))；
-	// 既有缺陷（见 AGENTS 已知坑 5），本次不修；Circle.GetDirect 已不再调用它。
+	// 注意：这不是归一化——返回 (x²/(x²+z²), z²/(x²+z²))，既有缺陷，保持原样
 	public static FPVector2 Normalization(FPVector2 normal)
 	{
 		return new FPVector2(normal.x * normal.x / (normal.x * normal.x + normal.z * normal.z), normal.z * normal.z / (normal.x * normal.x + normal.z * normal.z));

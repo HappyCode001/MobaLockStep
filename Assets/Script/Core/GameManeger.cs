@@ -1,6 +1,4 @@
 // 职责：对局总入口：英雄表/输入分发/快照/同步校验/HUD/帧率
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：去反编译强转/多余局部变量，OnGUI 拆出私有方法（绘制顺序/坐标/字号/颜色阈值不变）
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,9 +7,6 @@ public class GameManeger : MonoBehaviour
 {
 	/// <summary>目标渲染帧率；逻辑帧固定 15Hz（见 InputCollection 采样），与此值无关。</summary>
 	public const int TargetFrameRate = 120;
-
-	/// <summary>服务端约定的 A 侧玩家 ID（与场景里 KcpClient.conv 的 55/66 对应）。</summary>
-	private const string PlayerIdA = "55";
 
 	/// <summary>全局单例（Awake 里赋值）。</summary>
 	public static GameManeger Instance;
@@ -68,10 +63,7 @@ public class GameManeger : MonoBehaviour
 	/// <summary>PlayerID → Hero，本局所有英雄（含本地/远端）。</summary>
 	public Dictionary<string, Hero> HeroTb = new Dictionary<string, Hero>();
 
-	// ★ [修复] KcpClient 可能挂在 NetObeject 上而比本脚本晚 Awake（或者 NetObeject 未激活/未配置）：
-	// Awake 里 `KcpClient = KcpClient.Instance` 取到的可能就是 null（2026-11-30 场景重建后实测：
-	// InitHero 第 338 行 `KcpClient.conv`、InputCollection 上行 `GameManeger.Instance.KcpClient` 双 NRE）。
-	// 统一走这里，用时兜底取一次静态单例。
+	// KcpClient 可能挂在 NetObeject 上、比本脚本晚 Awake（或 NetObeject 未激活/未配置），此时 Awake 里取到的就是 null；统一走这里兜底取静态单例。
 	private KcpClient Net
 	{
 		get
@@ -88,49 +80,44 @@ public class GameManeger : MonoBehaviour
 
 	private void Awake()
 	{
-		Instance = this;
+		
+        Instance = this;
 		ApplyFrameRate();
-		PhysicsWorld = new PhysicsWorld();
-		if (isLocalTest)
-		{
-			if (NetObeject != null)
-			{
-				NetObeject.SetActive(false);
-			}
-			InitHero_Local();
-			GameObject inputManager = new GameObject("InputManager");
-			inputManager.AddComponent<InputCollection>().isTest = isLocalTest;
-		}
-		else
-		{
-			// ★ [修复] NetObeject 未赋值时原来的 SetActive 会抛 NRE，把整个 Awake 打断
-			if (NetObeject != null)
-			{
-				NetObeject.SetActive(true);
-			}
-			else
-			{
-				LogTags.Config("GameManeger.NetObeject 未赋值，KcpClient 可能没被激活");
-			}
-			KcpClient = KcpClient.Instance;
-		}
+		
+		
 	}
 
 	private void Start()
 	{
-		// ★ [修复] Unity 保证所有 Awake 跑完才进 Start，此时 KcpClient.Instance 一定已赋值
-		//（包括 NetObeject.SetActive 触发的那次 Awake）。这里补一次，避免字段一直是 null。
-		if (KcpClient == null)
-		{
-			KcpClient = KcpClient.Instance;
-		}
-		if (KcpClient == null)
-		{
-			LogTags.ConfigError("场景里找不到 KcpClient（KcpClient.Instance 为空），联机模式无法收发报文");
-		}
-	}
+        DelegeteList.Instant.Connect += (string ip) =>
+        {
+            NetObeject.SetActive(true);
 
-	private void Update()
+            KcpClient = KcpClient.Instance;
+
+            KcpClient.IP = ip;
+
+            int n = Random.Range(1000, 100000);
+
+            KcpClient.conv = (uint)n;
+
+        };
+
+        PhysicsWorld = new PhysicsWorld();
+        if (isLocalTest)
+        {
+            if (NetObeject != null)
+            {
+                NetObeject.SetActive(false);
+            }
+            InitHero_Local();
+            GameObject inputManager = new GameObject("InputManager");
+            inputManager.AddComponent<InputCollection>().isTest = isLocalTest;
+        }
+
+    }
+
+    private void Update()
 	{
 		if (SimulateDisconnect != lastSimulateDisconnect)
 		{
@@ -167,10 +154,11 @@ public class GameManeger : MonoBehaviour
 		{
 			hudStyle = new GUIStyle(GUI.skin.label);
 			hudStyle.alignment = TextAnchor.MiddleCenter;
+			hudStyle.richText = true;   // 一行里两段延迟各自上色
 		}
 	}
 
-	/// <summary>画 HUD：背景 → 网络延迟 → 操作延迟 → 状态行（顺序、坐标、字号、颜色均不可改）。</summary>
+	/// <summary>画 HUD：顶部安全区内侧 10px、水平居中；第一行是「网络延迟 + 操作延迟」（各按阈值上色），第二行是 FPS / 帧。</summary>
 	private void DrawHud(KcpClient net, float opLatencyMs, float fps, int queueCount, string frameText)
 	{
 		float rttMs = net.RttMs;
@@ -182,28 +170,18 @@ public class GameManeger : MonoBehaviour
 		int titleSize = Mathf.Clamp(Mathf.RoundToInt((float)Screen.height / 42f), 16, 34);
 		int smallSize = Mathf.RoundToInt((float)titleSize * 0.6f);
 		float boxWidth = Mathf.Min(620f, (float)Screen.width * 0.9f);
-		float boxHeight = (float)titleSize * 2f + (float)smallSize + 34f;
-		float screenHeight = Screen.height;
-		Rect safeArea = Screen.safeArea;
-		float top = screenHeight - safeArea.yMax;
-		Rect box = new Rect(((float)Screen.width - boxWidth) * 0.5f, top + 10f, boxWidth, boxHeight);
+		float x = ((float)Screen.width - boxWidth) * 0.5f;
+		float y = Screen.height - Screen.safeArea.yMax + 10f;
 
-		Color savedColor = GUI.color;
-		GUI.color = new Color(0f, 0f, 0f, 0.45f);
-		GUI.DrawTexture(box, Texture2D.whiteTexture);
-		GUI.color = savedColor;
-
-		float y = box.y + 6f;
 		hudStyle.fontSize = titleSize;
-		hudStyle.normal.textColor = latencyColor;
-		GUI.Label(new Rect(box.x, y, boxWidth, (float)titleSize + 8f), latencyText, hudStyle);
+		hudStyle.normal.textColor = Color.white;
+		GUI.Label(new Rect(x, y, boxWidth, (float)titleSize + 8f),
+			$"<color=#{ColorUtility.ToHtmlStringRGB(latencyColor)}>{latencyText}</color>    <color=#{ColorUtility.ToHtmlStringRGB(opColor)}>{opText}</color>",
+			hudStyle);
 		y += (float)titleSize + 10f;
-		hudStyle.normal.textColor = opColor;
-		GUI.Label(new Rect(box.x, y, boxWidth, (float)titleSize + 8f), opText, hudStyle);
-		y += (float)titleSize + 8f;
 		hudStyle.fontSize = smallSize;
 		hudStyle.normal.textColor = new Color(1f, 1f, 1f, 0.7f);
-		GUI.Label(new Rect(box.x, y, boxWidth, (float)smallSize + 6f), $"FPS {fps:F0}   帧 {frameText}   队列 {queueCount}", hudStyle);
+		GUI.Label(new Rect(x, y, boxWidth, (float)smallSize + 6f), $"FPS {fps:F0}   帧 {frameText}", hudStyle);
 	}
 
 	/// <summary>网络延迟行文案与颜色（阈值 60/120；断网模拟、重连中、无数据显示 --）。</summary>
@@ -268,7 +246,7 @@ public class GameManeger : MonoBehaviour
 			HeroTb.TryGetValue(player.Player.ToString(), out Hero hero);
 			if (hero == null)
 			{
-				// ★ [修复] 服务端给了本端不认识的 PlayerID（例如初始化竞态）时，不要让整帧抛异常
+				// 服务端给了本端不认识的 PlayerID（初始化竞态）时，不能让整帧抛异常
 				continue;
 			}
 			hero.Apply(player);
@@ -290,14 +268,16 @@ public class GameManeger : MonoBehaviour
 	public int ComputeStateHash()
 	{
 		long hash = 17L;
+		int slot = 0;
 		foreach (string playerId in GetSortedPlayerIds())
 		{
+			slot++;
 			Hero hero = HeroTb[playerId];
 			if (hero == null)
 			{
 				continue;
 			}
-			hash = hash * 31 + ((playerId == PlayerIdA) ? 1 : 2);
+			hash = hash * 31 + slot;
 			hash = hash * 31 + hero.HP;
 			Body body = hero.body;
 			if (body != null)
@@ -364,7 +344,7 @@ public class GameManeger : MonoBehaviour
 				body.speed = FPVector2.Zero;
 				hero.SnapRender();
 			}
-			//hero.HP = state.Hp;
+			// HP 不从关键帧覆盖
 			hero.ATKCD = state.Atkcd;
 			hero.ComboCooldown = state.ComboCooldown;
 			hero.MoveFrames = state.MoveFrames;
@@ -376,7 +356,7 @@ public class GameManeger : MonoBehaviour
 	/// <summary>离线单机开局：实例化双方英雄 + 木桩，并把主相机对到本地英雄。</summary>
 	public void InitHero_Local()
 	{
-		// ★ [修复] 离线单机路径同样要防 prefab/相机缺失，否则 Awake 直接中断
+		// prefab/相机缺失时不能让 Awake 中断
 		if (HostHeroPF == null || RemoteHeroPF == null)
 		{
 			LogTags.ConfigError("GameManeger.HostHeroPF / RemoteHeroPF 未赋值，无法生成英雄");
@@ -404,10 +384,7 @@ public class GameManeger : MonoBehaviour
 	/// <summary>联机开局/重连：清场 → 按 PlayerList 生成双方英雄 → 相机/AI 输入挂载。</summary>
 	public void InitHero(PlayerList list)
 	{
-		// ★ [修复] 只摘旧英雄的 body，不碰小兵：原来 bodies.Clear() 把小兵也从物理世界摘掉，
-		// 而 Minion.registered 仍是 true → Register() 提前返回，小兵永远回不来（位置冻住、不参与碰撞）。
-		// CDCount 也不再一刀清空（那会让 Minion/MinionAI 的 ticking 卡在 true，Hook() 永远挂不上）；
-		// 旧英雄改为在 Hero.OnDestroy 里自己摘回调和 body。
+		// 只摘旧英雄的 body、不碰小兵和 CDCount：bodies.Clear() 会让 Minion.registered 卡在 true 再也注册不回物理世界，一刀清空 CDCount 会让 Minion/MinionAI 的 ticking 卡在 true、Hook() 挂不上
 		if (PhysicsWorld != null)
 		{
 			foreach (Hero hero in HeroTb.Values)
@@ -426,7 +403,7 @@ public class GameManeger : MonoBehaviour
 			}
 		}
 		HeroTb.Clear();
-		// ★ [修复] prefab 引用没挂上时，原来的 Instantiate(null) 会抛异常并中断整批报文处理
+		// prefab 引用没挂上时 Instantiate(null) 会抛异常并中断整批报文处理
 		if (HostHeroPF == null || RemoteHeroPF == null)
 		{
 			LogTags.ConfigError("GameManeger.HostHeroPF / RemoteHeroPF 未赋值，无法生成英雄");
@@ -436,17 +413,16 @@ public class GameManeger : MonoBehaviour
 		{
 			KcpClient.Instance.LastFrame = int.MinValue;
 		}
-		// ★ [定角色] 主机角色固定归 PlayerIdA("55")，其余归远程角色：两台机器算出来一样，与「我是谁」无关。
-		// 谁操控哪个只看自己那台的 KcpClient.conv —— conv=55 的那台操控主机角色，conv=66 的那台操控远程角色。
+		// 主机角色 = PlayerID 排序后的第一个，两台机器算出来一样，与「我是谁」无关；操控哪个只看自己那台的 KcpClient.conv
 		KcpClient net = Net;
 		List<string> playerIds = new List<string>(list.PlayerID);
 		playerIds.Sort();
-		string selfId = ((net != null) ? net.conv.ToString() : ((playerIds.Count > 0) ? playerIds[0] : PlayerIdA));
+		string selfId = ((net != null) ? net.conv.ToString() : ((playerIds.Count > 0) ? playerIds[0] : ""));
 		HostHero = null;
 		RemoteHero = null;
 		foreach (string playerId in playerIds)
 		{
-			bool isHost = playerId == PlayerIdA;
+			bool isHost = playerId == playerIds[0];
 			GameObject go = Instantiate(isHost ? HostHeroPF : RemoteHeroPF);
 			go.transform.position = (isHost ? new Vector3(6f, 0f, 6f) : new Vector3(-6f, 0f, -6f));
 			go.name = playerId;
@@ -466,12 +442,12 @@ public class GameManeger : MonoBehaviour
 		{
 			return;
 		}
-		// ★ [修复] 场景重建后 Camera.main / MOBACameraFollow 可能缺失，表现层不能让逻辑入口抛异常
+		// Camera.main / MOBACameraFollow 可能缺失，表现层不能让逻辑入口抛异常
 		Camera mainCam = Camera.main;
 		MOBACameraFollow follow = (mainCam != null) ? mainCam.GetComponent<MOBACameraFollow>() : null;
 		if (follow == null && mainCam != null)
 		{
-			// ★ [修复] 主相机没挂跟随脚本时运行时补一个，否则镜头永远停在一个地方（看起来像"人不动"）
+			// 主相机没挂跟随脚本时运行时补一个，否则镜头永远停在一处（看起来像「人不动」）
 			follow = mainCam.gameObject.AddComponent<MOBACameraFollow>();
 			LogTags.Config("主相机没有 MOBACameraFollow，已运行时补挂（建议在场景里手动挂上并保存）");
 		}
@@ -506,7 +482,6 @@ public class GameManeger : MonoBehaviour
 	/// <summary>地图初始化（当前只遍历一次 MapRoot 子节点；保留调用以维持原有副作用）。</summary>
 	public void CreateMap()
 	{
-		// ◇ [优化] 原来的 foreach 循环体为空（反编译残留），只保留遍历调用本身
 		MapRoot.GetComponentsInChildren<Transform>();
 	}
 
@@ -527,7 +502,7 @@ public class GameManeger : MonoBehaviour
 
 	private void OnDestroy()
 	{
-		// ★ [修复] 原来读序列化字段，字段为 null 时 DIspose 不会执行 → socket / 线程泄漏
+		// 走 Net 兜底取，避免序列化字段为 null 时 DIspose 不执行 → socket / 线程泄漏
 		KcpClient net = Net;
 		if (net != null)
 		{

@@ -1,6 +1,4 @@
 // 职责：移动端虚拟摇杆（uGUI EventSystem 拖拽）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：去 Component/Object 强转与编译器临时变量、缓存 rect 读取、提 const（数值与事件顺序不变）
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -20,14 +18,13 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 	[Range(0f, 1f)]
 	public float deadZone = 0.12f;
 
-	// ★ [新增] 2026-12-07：动态摇杆（无底盘）——手柄按下才出现在按下点，圆心就是按下点
 	// 满推行程：手指离按下点这么远时 Value 到 1（参考像素，会被 CanvasScaler 缩放）
 	public float travelRadius = 150f;
 
 	// 松手后是否隐藏手柄（动态摇杆必须隐藏，否则会留一个定死的摇杆在层上）
 	public bool hideWhenIdle = true;
 
-	// 底盘有效半径下限（原值 0.01f）：小于等于它就不算值
+	// 底盘有效半径下限：小于等于它就不算值
 	private const float MinRadius = 0.01f;
 
 	private RectTransform _area;
@@ -38,7 +35,7 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 
 	private Vector2 _value;
 
-	// ★ [新增] 2026-12-07：本次按下的点位（触摸区域局部坐标），动态摇杆的圆心
+	// 本次按下的点位（触摸区域局部坐标），动态摇杆的圆心
 	private Vector2 _pressOffset;
 
 	// 当前摇杆值（已按半径归一化，长度 ≤ 1；松手/禁用即归零）
@@ -55,13 +52,12 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 	{
 		_area = (RectTransform)transform;
 		Canvas canvas = GetComponentInParent<Canvas>();
-		// 原写法 (int)renderMode > 0：非 Overlay 模式才需要 UI 相机
+		// 非 Overlay 模式才需要 UI 相机
 		if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
 		{
 			_uiCamera = canvas.worldCamera;
 		}
-		// ★ [修复] 2026-12-07：handle 没拖字段时不再静默（表现是「功能正常但手柄图标不动」），
-		// 直接取第一个子物体当手柄；实在没有子物体才报错。
+		// handle 没拖字段时取第一个子物体当手柄，没有子物体才报错
 		if (handle == null && _area.childCount > 0)
 		{
 			handle = _area.GetChild(0) as RectTransform;
@@ -76,13 +72,12 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 			{
 				Debug.LogWarning("[" + name + "] 手柄应作为本节点（触摸区域）的子物体，否则位置会算错", this);
 			}
-			// 手柄锚点/轴心统一居中（原写法 anchorMax、anchorMin 各赋一次同一个值）
+			// 手柄锚点/轴心统一居中
 			Vector2 center = new Vector2(0.5f, 0.5f);
 			handle.anchorMax = center;
 			handle.anchorMin = center;
 			handle.pivot = center;
 			handle.anchoredPosition = Vector2.zero;
-			// ★ [新增] 2026-12-07：动态摇杆平时不显示，按下才出现在按下点
 			// 若手柄就是本节点（脚本挂在手柄上），隐藏会把触摸区域一起关掉，所以排除这种情况
 			if (hideWhenIdle && handle.gameObject != gameObject)
 			{
@@ -97,9 +92,7 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 		{
 			_tracking = true;
 			IsHeld = true;
-			// ★ [新增] 2026-12-07：把按下点记成圆心，手柄直接出现在这里（不再围绕固定底盘）
-			// 注意：ScreenPointToLocalPointInRectangle 给的是「相对 pivot」的坐标，
-			// 而 anchoredPosition 是「相对锚点（Awake 里固定成居中 0.5）」的坐标，差一个 rect.center。
+			// 按下点记成圆心；ScreenPointToLocalPointInRectangle 给的是相对 pivot 的坐标，anchoredPosition 相对锚点，差一个 rect.center
 			if (RectTransformUtility.ScreenPointToLocalPointInRectangle(_area, e.position, _uiCamera, out Vector2 pressLocal))
 			{
 				_pressOffset = pressLocal - _area.rect.center;
@@ -138,8 +131,7 @@ public class VirtualJoyStick : MonoBehaviour, IPointerDownHandler, IEventSystemH
 		{
 			return;
 		}
-		// ★ [变更] 2026-12-07：圆心由「区域中心」改成「本次按下点」，半径改由 travelRadius 给（动态摇杆没有底盘 rect）
-		// 统一换到锚点坐标系再相减（local 是相对 pivot，anchoredPosition 是相对中心锚点）
+		// 统一换到锚点坐标系再相减（local 相对 pivot，anchoredPosition 相对中心锚点）
 		Vector2 offset = (local - _area.rect.center) - _pressOffset;
 		float radius = Mathf.Max(MinRadius, travelRadius);
 		Vector2 dir = offset / radius;

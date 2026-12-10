@@ -1,20 +1,8 @@
 // 职责：普攻范围指示器：程序化生成「填充圆 + 高亮描边」Mesh，贴地渲染（Game 视图与打包后都可见）
-// ★ [新增] 2026-12-02：替代原来只在 Scene 视图可见的 Debug.DrawLine
-// ★ [变更] 2026-12-02：单网格拆成两个子网格（0=填充、1=描边），描边更亮更不透明；只用一根材质实例数组渲染
 using UnityEngine;
 using UnityEngine.Rendering;
 
-/// <summary>
-/// 圆形范围指示器（纯 C# 类，不挂 MonoBehaviour）。
-///
-/// 核心思路：**几何是静态的，变换是动态的**。
-/// - 半径 / 总角 / 分段数 / 描边宽度都是常量 → Mesh 只在创建时生成一次，之后永不重建；
-/// - 每帧只改 GameObject 的 position + Y 轴旋转（两次赋值），零 GC、零顶点更新。
-///
-/// 为什么挂到根节点而不是英雄下面：
-/// 英雄 prefab 的缩放会顺着父子关系污染半径，根节点 + 每帧手动摆位才能保证
-/// 世界里量出来的 5 米和 Body.Attack 判定的 5 米严格一致。
-/// </summary>
+/// <summary>圆形范围指示器（纯 C# 类，不挂 MonoBehaviour）：几何固定，每帧只改位置/朝向——Mesh 只在创建时生成一次，之后永不重建；挂根节点而非英雄下面，避免父级缩放污染半径</summary>
 public sealed class AttackRangeMesh
 {
 	/// <summary>贴地抬升：防止与地面 z-fighting（地面在 y=0 时 0.02 足够，闪烁就调大）</summary>
@@ -107,14 +95,7 @@ public sealed class AttackRangeMesh
 		}
 	}
 
-	/// <summary>
-	/// 一次生成两个子网格：
-	/// - submesh 0：填充（三角扇，顶点 0 = 圆心，1..N+1 = 圆弧点）
-	/// - submesh 1：描边（外圈环形带，内径 = 半径 - RingWidth，外径 = 半径）
-	///
-	/// 单面几何 + 材质 Cull Off：从任何方向都可见，而且每个像素只画一次
-	/// （双面几何在 Cull Off 的着色器里会把 alpha 叠两遍，反而更浓）。
-	/// </summary>
+	/// <summary>一次生成两个子网格：0 = 填充三角扇（顶点 0 为圆心，1..N+1 为圆弧点），1 = 外圈描边环带（内径 = 半径 - RingWidth）；单面几何 + Cull Off，各方向可见且每像素只画一次</summary>
 	private static Mesh BuildMesh(float radius, float halfAngleDeg, int segments)
 	{
 		float inner = Mathf.Max(0f, radius - RingWidth);
@@ -182,21 +163,7 @@ public sealed class AttackRangeMesh
 		return mesh;
 	}
 
-	/// <summary>
-	/// 运行时造材质：先按「当前渲染管线」挑着色器，再用属性把它切成透明。
-	///
-	/// ★ [修复] 2026-12-02：本工程是 Built-in 管线（GraphicsSettings 里没挂 URP Asset），
-	/// URP 的 Shader 在这里会整块渲染成洋红（缺材质色）。所以按管线选：
-	///   SRP(URP) → Universal Render Pipeline/Unlit
-	///   Built-in → Sprites/Default（自带 Alpha Blend、Cull Off、ZWrite Off、队列 Transparent）
-	///
-	/// 透明相关属性（存在才设）：
-	/// - _Surface = 1 + _SURFACE_TYPE_TRANSPARENT：URP 走透明分支
-	/// - SrcAlpha / OneMinusSrcAlpha：标准 alpha 混合，能透出地面
-	/// - ZWrite = 0：不写深度，半透明互不遮挡出硬边
-	/// - Cull = Off：单面几何也能双面可见，且每个像素只画一次
-	/// - renderQueue = Transparent：在不透明物体（地面、单位）之后画
-	/// </summary>
+	/// <summary>运行时造材质：按当前管线挑 shader（SRP → Universal Render Pipeline/Unlit，Built-in → Sprites/Default），再切透明（_Surface=1 + _SURFACE_TYPE_TRANSPARENT、SrcAlpha/OneMinusSrcAlpha、ZWrite=0、Cull Off、Transparent 队列）</summary>
 	private static Material BuildMaterial(Color color)
 	{
 		bool useSrp = GraphicsSettings.currentRenderPipeline != null;

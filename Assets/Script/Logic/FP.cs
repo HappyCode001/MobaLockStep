@@ -1,6 +1,4 @@
 // 职责：Q16.16 定点数（long Raw，逻辑层唯一数值类型）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：补 public 成员注释、魔法数字改 private const（定点数学逐行保持原样）
 using System;
 
 public struct FP : IEquatable<FP>, IComparable<FP>
@@ -8,13 +6,13 @@ public struct FP : IEquatable<FP>, IComparable<FP>
 	// 小数位数：Q16.16 固定为 16，改它等于换定点格式（禁止改动）
 	public const int SHIFT = 16;
 
-	// 缩放因子 2^16 = 65536（原反编译遗留常量，供 FromInt 使用）
+	// 缩放因子 2^16 = 65536（供 FromInt 使用）
 	private const long SCALE = 65536L;
 
-	// 开方用的牛顿迭代次数（原值 10）
+	// 开方用的牛顿迭代次数
 	private const int SQRT_ITERATIONS = 10;
 
-	// 极小值的除数（原值 10000f）
+	// 极小值的除数
 	private const float EPSILON_DIVISOR = 10000f;
 
 	// 原始定点值：真实值 = Raw / 65536
@@ -44,7 +42,7 @@ public struct FP : IEquatable<FP>, IComparable<FP>
 		return (float)Raw / 65536f;
 	}
 
-	// 极小值（原实现：One / FromFloat(10000f)）
+	// 极小值：One / FromFloat(EPSILON_DIVISOR)
 	public static FP EPSLON()
 	{
 		return One / FromFloat(EPSILON_DIVISOR);

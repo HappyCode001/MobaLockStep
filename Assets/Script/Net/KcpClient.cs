@@ -1,7 +1,4 @@
 // 职责：KCP 客户端：连接/收发/重连/追帧请求/裸 UDP RTT/延迟显示
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：去掉反编译的多余强转与冗余局部变量、统一用 RawPingByte 常量、
-//          删掉没人用的 recivedMessage/kcpClient/ReceiveAsync、给公开成员补注释
 using System;
 using System.Buffers;
 using System.Diagnostics;
@@ -14,7 +11,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Google.Protobuf;
 using UnityEngine;
-using Debug = UnityEngine.Debug;
 
 public class KcpClient : MonoBehaviour, IKcpCallback
 {
@@ -32,7 +28,6 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 
 	public UdpClient client;
 
-	// ★ [恢复] 实际类型是 SimpleSegManager.Kcp（IL 实证），ILSpy 丢了类型限定
 	public SimpleSegManager.Kcp kcp;
 
 	public IPEndPoint EndPoint;
@@ -80,13 +75,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 
 	private ResolvingPakege resolving;
 
-	/// <summary>
-	/// 收包分发器（懒取单例）。
-	/// ★ [修复] 原来在 Awake 里一次性缓存 ResolvingPakege.Instant：两个组件都挂在 NetObject 上且
-	/// KcpClient 排在前面，KcpClient.Awake 先跑，此时 ResolvingPakege.Instant 还是 null，
-	/// 缓存值就永远是 null —— 收包循环把每个包都丢进 `resolving?.MesEnqueue` 的空引用，
-	/// 表现是“连上了、心跳不断、但永远不会握手/初始化英雄”。改成用时再取。
-	/// </summary>
+	/// <summary>收包分发器（用时再取单例）：Awake 顺序早于 ResolvingPakege，一次性缓存会永远是 null</summary>
 	private ResolvingPakege Resolving
 	{
 		get
@@ -111,19 +100,20 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 		Instance = this;
 		EnableTimerResolution();
 		client = new UdpClient(0);
-		kcp = new SimpleSegManager.Kcp(conv, this, null);
-		kcp.NoDelay(1, 10, 2, 1);
-		EndPoint = new IPEndPoint(IPAddress.Parse(IsLocal ? "192.168.2.3" : IP), 9000);
 		lastRecvTime = Time.realtimeSinceStartup;
 	}
 
 	private void Start()
 	{
-		// ★ [修复] Start 一定在所有 Awake 之后：这里再确认一次分发器是否可用，缺组件就别静默丢包
+		// Start 一定在所有 Awake 之后：这里再确认一次分发器是否可用，缺组件就别静默丢包
 		if (Resolving == null)
 		{
 			LogTags.ConfigError("场景里找不到 ResolvingPakege，收到的报文不会被处理（不会握手、不会初始化英雄）");
 		}
+		// conv / IP 由连接时赋值（GameManeger.Start 里的 Connect 回调）：kcp 与 EndPoint 必须在这里按当前值建，放 Awake 会用场景里的旧 conv / 旧 IP
+		EndPoint = new IPEndPoint(IPAddress.Parse(IsLocal ? "192.168.2.3" : IP), 9000);
+		kcp = new SimpleSegManager.Kcp(conv, this, null);
+		kcp.NoDelay(1, 10, 2, 1);
 		StartReciveClientUdpByte();
 		LogTags.Connect($"连接中 → {EndPoint}（conv={conv}）");
 		SendHello();
@@ -318,11 +308,7 @@ public class KcpClient : MonoBehaviour, IKcpCallback
 				|| e.SocketErrorCode == SocketError.ConnectionRefused
 				|| e.SocketErrorCode == SocketError.NetworkReset)
 			{
-				// ★ [修复] Windows 的 UDP 特性：往「没人监听的端口」发包会回 ICMP 端口不可达，
-				// 下一次 ReceiveAsync 就抛 10054「远程主机强迫关闭了一个现有的连接」。
-				// 原来这里 break，收包循环直接死掉 —— 服务器一旦重启/没开，客户端就永久收不到包
-				//（2026-12-01 实测：服务端没起来时刷屏 10054，之后连重连都收不到回包）。
-				// 这不是致命错误，丢掉这个异常继续收即可。
+				// UDP 10054 不能打死收包循环：Windows 对无人监听的端口回 ICMP，ReceiveAsync 抛 10054；break 会让服务器重启后永久收不到包，continue 即可
 				continue;
 			}
 			catch (Exception e)

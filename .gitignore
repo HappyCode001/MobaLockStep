@@ -16,3 +16,5 @@ MemoryMappedFiles/
 Assembly-CSharp*.csproj
 ParrelSync.csproj
 NuGetForUnity*.csproj
+*.apk
+MobaLockStep_BurstDebugInformation_DoNotShip/

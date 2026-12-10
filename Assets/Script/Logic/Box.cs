@@ -1,6 +1,4 @@
 // 职责：矩形碰撞形状（方向由 body.angle 决定）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：补成员中文注释（构造参数与角度处理保持原样）
 using System;
 
 public class Box : Shape
@@ -20,8 +18,7 @@ public class Box : Shape
 	// 朝向（单位「度」）
 	public FP rot;
 
-	// 注意：历史缺陷——rot 按「度」直接交给 FPMathf.Sin/Cos（等于当弧度用），
-	// 与 Circle.GetDirect 的单位约定不一致；本次纯优化不修，保持原样。
+	// 注意：rot 按「度」直接交给 FPMathf.Sin/Cos（等于当弧度用），与 Circle.GetDirect 的单位约定不一致，保持原样
 	public Box(FPVector2 halfExtents, FP angle, FPVector2 pos)
 	{
 		rot = angle;
@@ -31,13 +28,13 @@ public class Box : Shape
 		HalfExtents = halfExtents;
 	}
 
-	// 注意：未实现，调用会抛 NotImplementedException（既有行为，保留）
+	// 未实现，调用会抛 NotImplementedException
 	public override FPVector2 GetDirect()
 	{
 		throw new NotImplementedException();
 	}
 
-	// 注意：未实现，调用会抛 NotImplementedException（既有行为，保留）
+	// 未实现，调用会抛 NotImplementedException
 	public override void Rotation(FP angle)
 	{
 		throw new NotImplementedException();

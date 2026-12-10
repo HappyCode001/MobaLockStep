@@ -1,12 +1,7 @@
 // 职责：英雄：输入 Apply、动画、血条、普攻/技能、渲染平滑
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：body 改到 Awake 创建（追帧可能在同一帧就 Apply）、两条 Apply 合并、
-//         逻辑帧路径上的空引用全部兜住、去掉多余的 ((Component)this) 转型与未使用变量
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using Object = UnityEngine.Object;
 
 public class Hero : SyncObject
 {
@@ -95,18 +90,16 @@ public class Hero : SyncObject
 	[SerializeField]
 	private KeyCode AttackRangeKey = KeyCode.Space;
 
-	// ★ [新增] 2026-12-02：范围渲染对象（几何固定，每帧只改位置/朝向，见 AttackRangeMesh.cs）
+	// 范围渲染对象（几何固定，每帧只改位置/朝向，见 AttackRangeMesh.cs）
 	private AttackRangeMesh rangeMesh;
 
-	// ★ [变更] 2026-12-02：普攻范围改成「整圆」（原来 60° 半角 = 120° 扇形）。
-	// 注意：Body.Attack 的判定仍然是身前 120°（ATTACK_FOV_ANGLE），视觉比实际判定大，
-	// 背后方向打不到但看着像能打到 —— 要统一请确认是否改判定。
+	// 注意：Body.Attack 的判定仍是身前 120°（ATTACK_FOV_ANGLE），范围按整圆（AttackRangeHalfAngle = 180f）渲染，视觉比实际判定大，背后方向打不到但看着像能打到 —— 要统一请确认是否改判定。
 	private const float AttackRangeHalfAngle = 180f;
 
 	// 半径与判定一致（Body.ATTACK_RADIUS = 5、Body.Attack 用同一个值）
 	private const float AttackRangeRadius = 5f;
 
-	// ◇ [优化] 出招节奏常量：命中判定延迟 / 连招冷却（原先是散在代码里的 4 / 20）
+	// 出招节奏常量：命中判定延迟 / 连招冷却。
 	private const int ComboCooldownFrames = 20;
 
 	private const int HitCheckDelayFrames = 4;
@@ -156,8 +149,7 @@ public class Hero : SyncObject
 
 	private bool HasAnimator => animatorContror != null && animatorContror.animation != null;
 
-	// ★ [修复] body 原来在 Start 里才创建，但 InitHero 之后同一帧就可能回放到帧（ResolvingPakege
-	// 一次处理 32 条），那时 body 还是 null → Apply 直接 NRE、整批报文被吞。改成 Awake 就建。
+	// body 必须在 Awake 就建好：InitHero 之后同一帧就可能回放帧（ResolvingPakege 一次处理 32 条），那时 body 还是 null → Apply 直接 NRE、整批报文被吞。
 	private void Awake()
 	{
 		EnsureBody();
@@ -174,6 +166,8 @@ public class Hero : SyncObject
 	[SerializeField]
 	private Transform hpBarAnchor;
 
+	// 正常待机参考帧的头部轮廓，坐标相对 hpBarAnchor。
+	
 	private GameObject  hp;
 	private void Start()
 	{
@@ -284,9 +278,7 @@ public class Hero : SyncObject
 		transform.position = renderPos;
 		renderYaw = Mathf.LerpAngle(renderYaw, body.angle.ToFloat() + ModelYawOffset, num);
 		transform.eulerAngles = new Vector3(0f, renderYaw, 0f);
-		// ★ [变更] 2026-12-02：按住攻击键显示范围，且**只显示本机控制的英雄**。
-		// 纯表现层：只读键盘/UI 按住状态、不写逻辑状态、不上行，不影响锁步确定性。
-		// ★ [新增] 2026-12-07：UI 普攻按钮按住也显示范围（键盘键与按钮任一成立即可）
+		// 纯表现层：按住攻击键或 UI 普攻按钮显示范围，且只显示本机控制的英雄；只读输入、不写逻辑状态、不上行，不影响锁步确定性。
 		bool rangeHeld = Input.GetKey(AttackRangeKey) || AndroidInput.AttackHeld;
 		bool showRange = DrawAttackRange && IsLocalHero() && rangeHeld;
 		if (showRange)
@@ -308,13 +300,13 @@ public class Hero : SyncObject
 			return;
 		}
 
-		Vector2 barScreen = Camera.main.WorldToScreenPoint(hpBarAnchor.position);
-		barScreen += new Vector2(HpBarOffsetX, HpBarOffsetY) * (Screen.height / 1080f);
-		Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-		if (RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)canvas.transform, barScreen, uiCamera, out Vector3 barPosition))
-		{
-			hp.transform.position = barPosition;
-		}
+		Camera cam = Camera.main;
+		Vector2 barScreen = cam.WorldToScreenPoint(hpBarAnchor.position);
+		
+		barScreen += new Vector2(HpBarOffsetX, HpBarOffsetY);
+		
+		hp.transform.position = barScreen;
+		
 	}
 
 	public void SnapRender()
@@ -408,8 +400,7 @@ public class Hero : SyncObject
 			rangeMesh.Destroy();
 			rangeMesh = null;
 		}
-		// ★ [修复] 销毁时自己摘回调和 body：原来 InitHero 靠 CDCount = null 一刀清空，
-		// 会连小兵的回调一起清掉（小兵 ticking 卡在 true → Hook() 永远挂不回来）
+		// 销毁时自己摘回调与 body：InitHero 用 CDCount = null 一刀清空会连小兵的回调一起清掉（小兵 ticking 卡在 true → Hook() 永远挂不回来）。
 		DelegeteList dl = DelegeteList.Instant;
 		if (dl != null)
 		{
@@ -451,14 +442,14 @@ public class Hero : SyncObject
 		animatorContror.ATKPlay(combo);
 	}
 
-	/// <summary>当前轮到第几个技能（按 F 依次循环，个数由技能表决定）</summary>
+	/// <summary>当前放的是第几个技能（1/2/3，与按键一对一，不再循环）</summary>
 	private int skillIndex;
 
 	/// <summary>
 	/// 技能：切段 → 播动画 → 范围伤害 → 交给 HeroEffect 放特效 → 锁到片段播完。
-	/// forcedIndex：0 = 按 F 的循环语义取下一个；1/2/3 = 固定放第 N 个技能。
+	/// skillNumber：固定放第 N 个技能（1/2/3），循环语义已取消。
 	/// </summary>
-	private void StartSkill(int forcedIndex = 0)
+	private void StartSkill(int skillNumber)
 	{
 		int count = (effect != null) ? effect.SkillCount : 0;
 		if (count <= 0)
@@ -466,7 +457,7 @@ public class Hero : SyncObject
 			return;
 		}
 		// 技能表里只有 N 段时，按 3 号按钮也不能越界
-		skillIndex = (forcedIndex > 0) ? Mathf.Clamp(forcedIndex, 1, count) : skillIndex % count + 1;
+		skillIndex = Mathf.Clamp(skillNumber, 1, count);
 		int index = skillIndex - 1;
 
 		string clip = effect.SkillClip(index);
@@ -506,8 +497,7 @@ public class Hero : SyncObject
 		float moveDistance = effect.SkillMoveDistance(index);
 		FPVector2 moveEnd = body.position + forward * FP.FromFloat(moveDistance);
 
-		// 目标点（TargetPoint 特效的落点）：有位移就是位移落点，没位移才是「正前方 Skill2TargetDistance 米」。
-		// 原来写成 moveEnd + forward × Skill2TargetDistance，位移技能的特效会落到 位移距离 + Skill2TargetDistance 处
+		// 目标点（TargetPoint 特效的落点）：有位移取位移落点，没位移才取「正前方 Skill2TargetDistance 米」。
 		FPVector2 targetPoint = ((moveDistance > 0f) ? moveEnd : (body.position + forward * FP.FromFloat(Skill2TargetDistance)));
 		effect.PlaySkill(index, targetPoint.ToVecter3());
 
@@ -540,24 +530,19 @@ public class Hero : SyncObject
 	/// <summary>本地单机路径（inputAction：移动量已含 0.5 的档位，再乘 3）</summary>
 	public void Apply(inputAction input)
 	{
-		ApplyCore(input.horizontal, input.vertical, input.attack, input.Skill_1, input.Skill_2, input.Skill_3, 3f);
+		ApplyCore(input.horizontal, input.vertical, input.attack, input.Skill_1, input.Skill_2, input.Skill_3, MoveSpeedScale);
 	}
-
-	/// <summary>
-	/// 联机路径：服务端原样带回客户端采样的移动量（同样是 0.5 档位）。
-	/// ★ [修复] 2026-12-07：倍率与本地路径统一成 3（原来 2/1 差一倍，本地测试和联机手感不一致，
-	/// 两端里只要有一端走本地路径就会「一边快一边慢」）。
-	/// </summary>
-	public void Apply(HeroPosition input)
+	public float MoveSpeedScale = 3f;
+    /// <summary>
+    /// 联机路径：服务端原样带回客户端采样的移动量（同样是 0.5 档位）；倍率与本地路径统一成 3，避免两端速度不一致。
+    /// </summary>
+    public void Apply(HeroPosition input)
 	{
-		ApplyCore(input.Horizental, input.Vertical, input.Attack, input.Skill, input.Skill2, input.Skill3, 3f);
+		ApplyCore(input.Horizental, input.Vertical, input.Attack, input.Skill, input.Skill2, input.Skill3, MoveSpeedScale);
 	}
 
 	/// <summary>
-	/// 两条 Apply 的公共逻辑（保持与反编译版本等价，另外加上「空闲才能动作」的约束）：
-	/// 忙碌（ATKCD > 0，普攻前摇/后摇或技能施法锁）期间不吃移动输入、不转向、不播 run、不能再出招；
-	/// 只有空闲帧才能开始移动或出招。
-	/// </summary>
+	/// 两条 Apply 的公共逻辑：忙碌（ATKCD > 0，普攻前摇/后摇或技能施法锁）期间不吃移动输入、不转向、不播 run、不能再出招，只有空闲帧才能移动或出招。
 	private void ApplyCore(float horizontal, float vertical, bool attack, bool skill, bool skill2, bool skill3, float speedScale)
 	{
 		Body b = EnsureBody();
@@ -565,18 +550,16 @@ public class Hero : SyncObject
 		b.speed.x = FP.FromFloat(horizontal) * scale;
 		b.speed.z = FP.FromFloat(vertical) * scale;
 
-		// ★ [变更] 2026-12-02：`ATKCD > 0` 是统一的「忙碌」通道 ——
-		// 普攻把它设成 ATKcount、技能把它顶到 SkillLockFrames（取两者较大值）。
-		// 由于 ATKCD 本来就在 StateSnapshot.HeroState 里，重连后锁状态能自然恢复，不需要改协议。
+		// ATKCD > 0 是统一的「忙碌」通道：普攻把它设成 ATKcount、技能顶到 SkillLockFrames（取两者较大值）；ATKCD 在 StateSnapshot.HeroState 里，重连后锁状态自然恢复，不用改协议。
 		bool busy = ATKCD > 0;
 		bool startAttack = !busy && attack;
-		// ★ [新增] 2026-12-07：技能 1 走循环（下一个），技能 2/3 固定触发；同一帧只出一个技能，按 1→2→3 优先
+		// 三个技能与三个按键一对一（1/2/3）：同一帧只出一个，按 1→2→3 优先。
 		int startSkill = 0;
 		if (!busy)
 		{
 			if (skill)
 			{
-				startSkill = -1;
+				startSkill = 1;
 			}
 			else if (skill2)
 			{
@@ -605,7 +588,7 @@ public class Hero : SyncObject
 		}
 		if (startSkill != 0)
 		{
-			StartSkill(startSkill == -1 ? 0 : startSkill);
+			StartSkill(startSkill);
 		}
 	}
 
@@ -664,13 +647,12 @@ public class Hero : SyncObject
 		}
 		else
 		{
-			// ★ [修复] 场景里没有 TimerManager 时不要让逻辑帧抛异常（只是没有伤害判定）
+			// 场景里没有 TimerManager 时不要抛异常（只是没有伤害判定）。
 			WarnMissingVisual("TimerManager");
 		}
 
 		ComboCooldown = ComboCooldownFrames;
-		// ★ [变更] 2026-12-02：锁到攻击动画播完（连招 1/2/3 → 状态 attack01/02/03），至少 ATKcount 帧。
-		// 读不到动画长度时用 FallbackLockSeconds 兜底。
+		// 锁到攻击动画播完（连招 1/2/3 → attack01/02/03），至少 ATKcount 帧；读不到长度用 FallbackLockSeconds 兜底。
 		ATKCD = Mathf.Max(ATKcount, LockFrames(animatorContror != null ? animatorContror.GetAttackClipLength(ComboCount) : 0f));
 	}
 
@@ -685,10 +667,6 @@ public class Hero : SyncObject
 			}
 			isDead = true;
 		}
-		//if (HPbar != null)
-		//{
-		//	HPSlider.SetHP(HP / 100f);
-		//}
 	}
 
 	private void OnDrawGizmos()

@@ -1,5 +1,4 @@
 // 职责：Animation 访问器：缓存 Animation 引用，按片段名播放（Legacy Animation）
-// ★ [变更] 2026-12-06：动画系统由 Animator 换成 Animation；片段名做成字段，可在 Inspector 里填
 using UnityEngine;
 
 public class AnimatorContror : MonoBehaviour

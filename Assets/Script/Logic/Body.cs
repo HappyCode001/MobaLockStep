@@ -1,6 +1,4 @@
 // 职责：逻辑物理体：位置/速度/角度/质量/碰撞形状（逻辑真值，表现层只读）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：去掉 (Object)(object) 装箱强转与无用局部变量，魔法数字提取常量，输入判空
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,19 +14,19 @@ public class Body
 		get { return hero; }
 	}
 
-	// 普攻判定半径（原值 5f）
+	// 普攻判定半径
 	private const float ATTACK_RADIUS = 5f;
 
-	// 普攻判定扇形总角，单位度（原值 120f）
+	// 普攻判定扇形总角，单位度
 	private const float ATTACK_FOV_ANGLE = 120f;
 
-	// 技能盒半长（原值 4f）
+	// 技能盒半长
 	private const float SKILL_BOX_HALF_X = 4f;
 
-	// 技能盒半宽（原值 8f）
+	// 技能盒半宽
 	private const float SKILL_BOX_HALF_Z = 8f;
 
-	// 技能盒偏移量（原值 4f，x 与 z 复用）
+	// 技能盒偏移量（x 与 z 复用）
 	private const float SKILL_OFFSET = 4f;
 
 	// 输入为 null 时的一次性告警标志
@@ -79,8 +77,7 @@ public class Body
 		shape = new Box(new FPVector2(halfX, halfY), FP.FromFloat(angle), new FPVector2(x, y));
 	}
 
-	// 说明：原实现只有一句 float num = angle * 0.3f;（算完没用到，无副作用），已删除；
-	// 方法本身保留，以免破坏现有调用方。
+	// 空方法：保留以兼容现有调用方
 	public void RotationLerp(float angle, float t)
 	{
 	}
@@ -112,8 +109,7 @@ public class Body
 		{
 			return hits;
 		}
-		// 先收集再结算：小兵被这一下打死会在 TakeDamage 里把自己从 PhysicsWorld.bodies 摘掉，
-		// 在原 foreach 里边判定边结算会触发「集合已修改」异常
+		// 先收集再结算：TakeDamage 会把小兵从 PhysicsWorld.bodies 摘掉，边判定边结算会触发「集合已修改」异常
 		int atk = (hero as Hero).ATKValue;
 		foreach (Body hit in hits)
 		{
@@ -131,7 +127,7 @@ public class Body
 		}
 	}
 
-	// 调试用：打印半径 r 内的其它 Body（原拼写不受影响）
+	// 调试用：打印半径 r 内的其它 Body
 	public void AttackTest(List<Body> bodies, float r)
 	{
 		foreach (Body body in bodies)
@@ -147,7 +143,7 @@ public class Body
 	public void Skill_Over(List<Body> bodies)
 	{
 		FPVector2 forward = new FPVector2(FPMathf.Sin(angle), FPMathf.Cos(angle));
-		// Box 的本地 +X 是「半长」（原实现的偏移也加在 X 上），转 90° − angle 让长边朝施法者正前方
+		// Box 的本地 +X 是「半长」，转 90° − angle 让长边朝施法者正前方
 		Box skillBox = new Box(new FPVector2(SKILL_BOX_HALF_X, SKILL_BOX_HALF_Z), FP.FromFloat(90f) - angle, position + forward * FP.FromFloat(SKILL_OFFSET));
 		foreach (Body body in bodies)
 		{

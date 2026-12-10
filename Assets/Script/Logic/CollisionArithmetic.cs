@@ -1,6 +1,4 @@
 // 职责：碰撞检测与解算（圆/圆、扇形、盒）
-// ★ [恢复] 反编译恢复（2026-11-30），人工整理：清理 IL 注释、补职责注释
-// ◇ [优化] 2026-11-30：拆掉 Collide 的元组解构与重复局部变量、去 Debug 装箱强转、加判空 + 一次性告警
 using System;
 using UnityEngine;
 
@@ -9,7 +7,7 @@ public static class CollisionArithmetic
 	// 形状为 null 时的一次性告警标志
 	private static bool warnedNullShape;
 
-	// 通用入口：按形状类型分派；未知组合仍按原行为抛 NotSupportedException
+	// 通用入口：按形状类型分派；未知组合抛 NotSupportedException
 	public static bool Collide(Shape a, Shape b, out FPVector2 n, out FP d)
 	{
 		if (a == null || b == null)
@@ -48,7 +46,7 @@ public static class CollisionArithmetic
 		throw new NotSupportedException();
 	}
 
-	// 注意：未实现——矩形互撞会抛 NotImplementedException（既有缺陷，坑 7），本次不修
+	// 未实现：矩形互撞抛 NotImplementedException
 	private static bool BoxVsBox(Box ca, Box cb, out FPVector2 n, out FP d)
 	{
 		throw new NotImplementedException();
@@ -135,9 +133,7 @@ public static class CollisionArithmetic
 		return true;
 	}
 
-	// 圆 vs 圆：距离与半径和比较
-	// ★ [修复] 2026-12-02：原来拿「距离」和「半径和²」比较，并对距离又开了一次根，
-	// 导致实际接触距离变成半径和的平方（半径 1+1 时会推到 4 米）。现在直接用距离。
+	// 圆 vs 圆：距离与半径和比较，圆形接触距离 = 半径和
 	private static bool CircleVsCircle(Circle ca, Circle cb, out FPVector2 normal, out FP depth)
 	{
 		normal = FPVector2.Zero;
